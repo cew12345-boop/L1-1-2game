@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>圖書館探險隊：尋找閱讀基地與守護幫手</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic & illustration support */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+      --sky-container: #e0f2fe;
+      --grape-container: #f3e8ff;
+      --pink-soft: #fde7f3;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.32);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.9;
+      color: var(--on-surface);
+      background-color: var(--background);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Zhuyin right-side vertical rendering */
+    .rb {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: baseline;
+      line-height: 1.3;
+      margin-inline: 0.06em;
+    }
+    .rb-c {
+      display: inline-block;
+    }
+    .rb-z {
+      display: inline-flex;
+      align-items: center;
+      margin-inline-start: 0.08em;
+      font-size: 0.44em;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      user-select: none;
+      letter-spacing: 0;
+    }
+    .rb-b {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: -0.06em;
+    }
+    .rb-t {
+      display: inline-block;
+      margin-inline-start: 0.02em;
+      font-size: 0.95em;
+      line-height: 1;
+    }
+    .rb-z.is-neutral {
+      flex-direction: column-reverse;
+    }
+    .rb-z.is-neutral .rb-t {
+      margin-inline-start: 0;
+      margin-block-end: 0.04em;
+    }
+    body.hide-zhuyin .rb-z { display: none; }
+    body.hide-zhuyin .rb { margin-inline: 0; }
+    body.hide-zhuyin { line-height: 1.65; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2.stage-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .label-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .label-pill.is-grape {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+    .label-pill.is-sky {
+      background: var(--sky-container);
+      color: var(--on-surface);
+    }
+    .label-pill.is-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Cards & Hero */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .stage-section:nth-of-type(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-section:nth-of-type(3n+3) { box-shadow: var(--shadow-grape); }
+
+    /* Toolbar */
+    .toolbar-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons (all rounded pills, min 48px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+
+    .btn-speak {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--secondary);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+    .btn-speak:hover:not(:disabled) {
+      background: var(--grape-container);
+    }
+
+    /* Progress Quest Map */
+    .quest-tracker {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quest-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 3px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .badge-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .badge-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 76px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .badge-nav-btn:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-grape);
+    }
+    .badge-nav-btn.is-earned {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .badge-nav-btn.is-active {
+      border-color: var(--primary);
+      background: var(--pink-soft);
+    }
+    .badge-status-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .badge-nav-btn.is-earned .badge-status-text {
+      color: var(--positive);
+    }
+
+    /* Stage layout */
+    .stage-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .stage-head-left {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stage-head-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .goal-concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .info-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .info-well.is-sky { background: var(--sky-container); }
+    .info-well.is-grape { background: var(--grape-container); }
+
+    .demo-box {
+      background: var(--warning-container);
+      border: 2px dashed var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .demo-content {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .demo-content.is-open { display: block; }
+
+    /* Interactive choices & cards */
+    .mission-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .choice-card {
+      background: var(--surface-container-low);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 48px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-card.is-selected {
+      border-color: var(--primary);
+      background: var(--pink-soft);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-card.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .choice-card.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .choice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .option-row {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .option-pill.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-pill.is-selected .rb-z {
+      color: var(--on-primary);
+    }
+
+    /* Stage 2 Pair Matching */
+    .match-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .match-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .match-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 3px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .match-btn:hover { transform: var(--lift); }
+    .match-btn.is-active {
+      border-color: var(--primary);
+      background: var(--pink-soft);
+      box-shadow: var(--shadow-pink);
+    }
+    .match-btn.is-paired {
+      border-color: var(--secondary);
+      background: var(--grape-container);
+    }
+    .pair-tag {
+      flex-shrink: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Stage 3 Interactive Map & Sequence */
+    .map-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .campus-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .map-room {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .map-room:hover rect { stroke: var(--primary); stroke-width: 4; }
+    .map-room rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+    }
+    .map-room.is-start rect {
+      fill: var(--sky-container);
+      stroke: var(--tertiary);
+      stroke-width: 3;
+    }
+    .map-room.is-library rect {
+      fill: var(--warning-container);
+      stroke: var(--warning);
+      stroke-width: 3;
+    }
+    .map-room.is-chosen rect {
+      fill: var(--positive-container);
+      stroke: var(--positive);
+      stroke-width: 4.5;
+    }
+    .map-room.is-wrong-room rect {
+      fill: var(--error-container);
+      stroke: var(--error);
+      stroke-width: 4;
+    }
+    .map-route-line {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 10 8;
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .map-route-line.is-visible { opacity: 1; }
+
+    .step-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-slot {
+      min-height: 76px;
+      border: 3px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .step-slot.is-filled {
+      border-style: solid;
+      border-color: var(--secondary);
+      background: var(--grape-container);
+    }
+
+    /* Stage 4 Judge cases */
+    .judge-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .judge-case {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .verdict-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .verdict-btn {
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .verdict-btn.is-selected-ok {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .verdict-btn.is-selected-no {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .verdict-btn.is-selected-ok .rb-z,
+    .verdict-btn.is-selected-no .rb-z {
+      color: var(--on-primary);
+    }
+
+    /* Stage 5 Scanner */
+    .scanner-box {
+      background: var(--sky-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .scanner-status {
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .scanner-status.is-scanned {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Hint & Feedback boxes */
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .hint-box {
+      display: none;
+      background: var(--warning-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 6px solid var(--warning);
+      gap: var(--space-sm);
+    }
+    .hint-box.is-visible { display: grid; }
+
+    .feedback-box {
+      display: none;
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .feedback-box.is-visible { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .feedback-box.is-pass {
+      background: var(--positive-container);
+      border: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-retry {
+      background: var(--error-container);
+      border: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .badge-unlock-banner {
+      display: none;
+      background: var(--pink-soft);
+      border: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .badge-unlock-banner.is-visible { display: flex; }
+
+    /* Certificate */
+    .certificate-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .certificate-frame {
+      border: 6px double var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+    }
+    .cert-signature-line {
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      font-weight: 700;
+    }
+    .cert-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .cert-badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 800;
+      border: 2px solid var(--positive);
+    }
+    .cert-badge-chip.is-locked {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    /* SVG theme colors */
+    .svg-bg { fill: var(--surface-container); }
+    .svg-paper { fill: var(--surface-container-low); }
+    .svg-stroke { stroke: var(--on-surface); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-primary { fill: var(--primary); }
+    .svg-secondary { fill: var(--secondary); }
+    .svg-tertiary { fill: var(--tertiary); }
+    .svg-positive { fill: var(--positive); }
+    .svg-warning { fill: var(--warning-container); stroke: var(--warning); stroke-width: 2.5; }
+    .svg-pink-soft { fill: var(--pink-soft); }
+    .svg-sky-soft { fill: var(--sky-container); }
+    .svg-grape-soft { fill: var(--grape-container); }
+    .svg-ink { fill: var(--on-surface); }
+    .svg-label { fill: var(--on-surface); font-family: var(--font-body); font-weight: 800; }
+
+    .scene-svg {
+      width: 100%;
+      max-height: 140px;
+      border-radius: var(--rounded);
+      display: block;
+    }
+
+    .footer-note {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .hero-panel, .stage-section, .certificate-section { padding: var(--space-md); }
+      .hero-top, .goal-concept-grid, .match-board, .step-slots { grid-template-columns: 1fr; }
+      .badge-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: var(--surface-container-low); }
+      .no-print { display: none !important; }
+      .page-grid { max-width: 100%; padding: 0; }
+      .certificate-section { box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & TOOLBAR -->
+    <header class="hero-panel no-print">
+      <div class="hero-top">
+        <div>
+          <span class="label-pill is-grape ztext">圖1-1-2 認識圖書館的位置和服務人員｜低年級自學闖關</span>
+          <h1 class="display ztext" data-speak="圖書館探險隊：尋找閱讀基地與守護幫手">圖書館<em>探險隊</em>：尋找閱讀基地與守護幫手</h1>
+          <p class="ztext" id="hero-intro" data-speak="歡迎加入圖書館探險隊！我們要一起通過五個有趣的小關卡，學會找到學校圖書館的位置，認識辛苦的圖書館阿姨和志工媽媽，最後借一本喜歡的書回家。">歡迎加入圖書館探險隊！我們要一起通過五個有趣的小關卡，學會找到學校圖書館的位置，認識辛苦的圖書館阿姨和志工媽媽，最後借一本喜歡的書回家。</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="speakById('hero-intro')">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span class="ztext">聽一聽歡迎詞</span>
+            </button>
+            <a href="#stage-1" class="btn btn-secondary">
+              <i data-lucide="compass" aria-hidden="true"></i>
+              <span class="ztext">開始第一關探險</span>
+            </a>
+            <span class="label-pill is-positive">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <span class="ztext">零個資設計：不用輸入姓名與座號</span>
+            </span>
+          </div>
+        </div>
+        <div>
+          <svg class="campus-svg" viewBox="0 0 360 250" role="img" aria-label="圖書館探險隊插圖：開心的書本與放大鏡陪伴小朋友去圖書館探險">
+            <rect x="8" y="8" width="344" height="234" rx="28" class="svg-sky-soft"></rect>
+            <circle cx="290" cy="62" r="36" class="svg-warning"></circle>
+            <rect x="52" y="96" width="256" height="122" rx="18" class="svg-paper"></rect>
+            <rect x="74" y="114" width="60" height="86" rx="8" class="svg-pink-soft"></rect>
+            <rect x="150" y="114" width="60" height="86" rx="8" class="svg-grape-soft"></rect>
+            <rect x="226" y="114" width="60" height="86" rx="8" class="svg-sky-soft"></rect>
+            <path d="M90 132 H118 M90 150 H118 M166 132 H194 M166 150 H194 M242 132 H270 M242 150 H270" class="svg-stroke"></path>
+            <path d="M40 98 L180 42 L320 98" class="svg-stroke"></path>
+            <circle cx="180" cy="74" r="14" class="svg-primary"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <!-- CONTROLS BAR -->
+      <div class="toolbar-panel" aria-label="學習輔助工具列">
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-outline" id="btn-toggle-zhuyin" onclick="toggleZhuyin()" aria-pressed="true">
+            <i data-lucide="languages" aria-hidden="true"></i>
+            <span id="zhuyin-btn-label" class="ztext">右側直式注音：開啟中</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-toggle-rate" onclick="toggleSpeechRate()" aria-pressed="true">
+            <i data-lucide="gauge" aria-hidden="true"></i>
+            <span id="rate-btn-label" class="ztext">語音速度：低年級慢速</span>
+          </button>
+          <button type="button" class="btn btn-outline" onclick="stopSpeech()">
+            <i data-lucide="square" aria-hidden="true"></i>
+            <span class="ztext">停止朗讀</span>
+          </button>
+        </div>
+        <span class="label-pill is-sky" id="speech-status" aria-live="polite">
+          <i data-lucide="mic" aria-hidden="true"></i>
+          <span id="speech-status-text" class="ztext">語音朗讀已準備好</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- 5-BADGE PROGRESS MAP -->
+    <section class="quest-tracker no-print" aria-label="五關徽章收集進度">
+      <div class="quest-header">
+        <h2 class="subhead ztext" style="margin:0;">我的探險徽章收集冊</h2>
+        <span class="label-pill" id="badge-count-pill">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span id="badge-count-text" class="ztext">已收集 0 / 5 枚徽章</span>
+        </span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="quest-progressbar">
+        <div class="progress-fill" id="quest-progress-fill"></div>
+      </div>
+      <div class="badge-strip">
+        <button type="button" class="badge-nav-btn is-active" id="nav-badge-1" onclick="jumpToStage(1)">
+          <i data-lucide="eye" aria-hidden="true"></i>
+          <strong class="ztext">第1關：火眼金睛</strong>
+          <span class="badge-status-text ztext" id="nav-status-1">待挑戰</span>
+        </button>
+        <button type="button" class="badge-nav-btn" id="nav-badge-2" onclick="jumpToStage(2)">
+          <i data-lucide="heart-handshake" aria-hidden="true"></i>
+          <strong class="ztext">第2關：感恩小幫手</strong>
+          <span class="badge-status-text ztext" id="nav-status-2">待挑戰</span>
+        </button>
+        <button type="button" class="badge-nav-btn" id="nav-badge-3" onclick="jumpToStage(3)">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <strong class="ztext">第3關：小小帶路人</strong>
+          <span class="badge-status-text ztext" id="nav-status-3">待挑戰</span>
+        </button>
+        <button type="button" class="badge-nav-btn" id="nav-badge-4" onclick="jumpToStage(4)">
+          <i data-lucide="scale" aria-hidden="true"></i>
+          <strong class="ztext">第4關：禮貌小天使</strong>
+          <span class="badge-status-text ztext" id="nav-status-4">待挑戰</span>
+        </button>
+        <button type="button" class="badge-nav-btn" id="nav-badge-5" onclick="jumpToStage(5)">
+          <i data-lucide="book-open-check" aria-hidden="true"></i>
+          <strong class="ztext">第5關：愛閱小當家</strong>
+          <span class="badge-status-text ztext" id="nav-status-5">待挑戰</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 1 ==================== -->
+    <section class="stage-section" id="stage-1" aria-labelledby="stage-1-heading">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <span class="label-pill ztext">第1關｜情境辨識｜徽章：火眼金睛</span>
+          <h2 class="stage-title ztext" id="stage-1-heading">神秘基地大發現</h2>
+        </div>
+        <div class="stage-head-right">
+          <button type="button" class="btn btn-speak" onclick="speakStage(1)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span class="ztext">朗讀這一關</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="goal-concept-grid">
+        <div class="info-well is-sky">
+          <strong class="ztext">學習目標</strong>
+          <p class="ztext" style="margin:0;">我能分辨學校裡的「圖書館」和其他教室哪裡不一樣，找出安靜看書的神秘基地。</p>
+        </div>
+        <div class="info-well">
+          <strong class="ztext">知識小教室</strong>
+          <p class="ztext" style="margin:0;">圖書館是學校的閱讀寶庫，裡面有一排排整齊的書架、好聽的繪本故事，還有讓大家安靜看書的桌椅。</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <strong class="ztext">操作示範：怎麼分辨圖書館？</strong>
+          <button type="button" class="btn btn-outline" onclick="toggleDemo(1)">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span class="ztext">看一看示範</span>
+          </button>
+        </div>
+        <div class="demo-content" id="demo-1">
+          <p class="ztext" style="margin:0;">先用眼睛找一找「有沒有書架和繪本」，再想一想「大家在裡面做什麼」：操場有籃球架，健康中心有病床，只有圖書館有好多書架和安靜看書的地方喔！</p>
+        </div>
+      </div>
+
+      <div class="mission-panel">
+        <div>
+          <h3 class="subhead ztext">任務一：點選哪一張圖卡才是「圖書館」？</h3>
+          <div class="choice-grid" id="s1-scene-grid">
+            <button type="button" class="choice-card" id="s1-scene-a" onclick="selectS1Scene('a')">
+              <span class="choice-badge"><i data-lucide="circle" aria-hidden="true"></i> <span class="ztext">圖卡 A</span></span>
+              <svg class="scene-svg" viewBox="0 0 220 120" role="img" aria-label="圖卡A：操場上有籃球架、跑道與綠草地">
+                <rect width="220" height="120" rx="14" class="svg-sky-soft"></rect>
+                <rect x="0" y="82" width="220" height="38" class="svg-pink-soft"></rect>
+                <line x1="160" y1="26" x2="160" y2="82" class="svg-stroke"></line>
+                <rect x="142" y="20" width="36" height="22" class="svg-paper"></rect>
+                <circle cx="70" cy="70" r="14" class="svg-primary"></circle>
+              </svg>
+              <strong class="ztext">有跑道和籃球架的地方</strong>
+            </button>
+
+            <button type="button" class="choice-card" id="s1-scene-b" onclick="selectS1Scene('b')">
+              <span class="choice-badge"><i data-lucide="circle" aria-hidden="true"></i> <span class="ztext">圖卡 B</span></span>
+              <svg class="scene-svg" viewBox="0 0 220 120" role="img" aria-label="圖卡B：整齊的書架放滿彩色書本，前面有圓桌和椅子">
+                <rect width="220" height="120" rx="14" class="svg-grape-soft"></rect>
+                <rect x="24" y="16" width="172" height="62" rx="8" class="svg-paper"></rect>
+                <rect x="34" y="24" width="16" height="44" rx="3" class="svg-primary"></rect>
+                <rect x="54" y="24" width="16" height="44" rx="3" class="svg-tertiary"></rect>
+                <rect x="74" y="24" width="16" height="44" rx="3" class="svg-secondary"></rect>
+                <rect x="130" y="24" width="16" height="44" rx="3" class="svg-tertiary"></rect>
+                <rect x="150" y="24" width="16" height="44" rx="3" class="svg-primary"></rect>
+                <rect x="56" y="88" width="108" height="18" rx="9" class="svg-warning"></rect>
+              </svg>
+              <strong class="ztext">有整齊書架和看書座位的地方</strong>
+            </button>
+
+            <button type="button" class="choice-card" id="s1-scene-c" onclick="selectS1Scene('c')">
+              <span class="choice-badge"><i data-lucide="circle" aria-hidden="true"></i> <span class="ztext">圖卡 C</span></span>
+              <svg class="scene-svg" viewBox="0 0 220 120" role="img" aria-label="圖卡C：大湯鍋與餐盤的午餐廚房區">
+                <rect width="220" height="120" rx="14" class="svg-warning"></rect>
+                <rect x="58" y="48" width="104" height="44" rx="12" class="svg-paper"></rect>
+                <path d="M52 48 H168" class="svg-stroke"></path>
+                <path d="M90 32 C90 22, 100 22, 100 32 M122 32 C122 22, 132 22, 132 32" class="svg-stroke"></path>
+              </svg>
+              <strong class="ztext">準備熱騰騰營養午餐的地方</strong>
+            </button>
+
+            <button type="button" class="choice-card" id="s1-scene-d" onclick="selectS1Scene('d')">
+              <span class="choice-badge"><i data-lucide="circle" aria-hidden="true"></i> <span class="ztext">圖卡 D</span></span>
+              <svg class="scene-svg" viewBox="0 0 220 120" role="img" aria-label="圖卡D：放著休息病床和急救箱十字記號的健康中心">
+                <rect width="220" height="120" rx="14" class="svg-sky-soft"></rect>
+                <rect x="34" y="64" width="152" height="30" rx="8" class="svg-paper"></rect>
+                <rect x="96" y="20" width="28" height="28" rx="6" class="svg-paper"></rect>
+                <path d="M110 25 V43 M101 34 H119" class="svg-stroke"></path>
+              </svg>
+              <strong class="ztext">身體不舒服可以休息的地方</strong>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead ztext">任務二：你怎麼知道那是圖書館？選出正確線索：</h3>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s1-reason-1" onclick="selectS1Reason(1)">
+              <span class="ztext">① 裡面有許多書架和書本，大家安靜在裡面閱讀</span>
+            </button>
+            <button type="button" class="option-pill" id="s1-reason-2" onclick="selectS1Reason(2)">
+              <span class="ztext">② 裡面可以大聲比賽跑步和踢足球</span>
+            </button>
+            <button type="button" class="option-pill" id="s1-reason-3" onclick="selectS1Reason(3)">
+              <span class="ztext">③ 裡面有醫護阿姨幫忙擦藥量體溫</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="btn btn-primary" onclick="checkStage1()">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span class="ztext">檢查第1關答案</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showHint(1)">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span class="ztext">我需要提示</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetStage(1)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span class="ztext">再試一次</span>
+        </button>
+      </div>
+
+      <div class="hint-box" id="hint-box-1" aria-live="polite"></div>
+      <div class="feedback-box" id="feedback-1" aria-live="polite"></div>
+      <div class="badge-unlock-banner" id="unlock-1">
+        <div style="display:flex; align-items:center; gap:var(--space-sm);">
+          <i data-lucide="eye" aria-hidden="true"></i>
+          <strong class="ztext">太棒了！你獲得「火眼金睛」徽章！</strong>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="jumpToStage(2)">
+          <span class="ztext">前往第2關</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2 ==================== -->
+    <section class="stage-section" id="stage-2" aria-labelledby="stage-2-heading">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <span class="label-pill is-grape ztext">第2關｜概念理解與配對｜徽章：感恩小幫手</span>
+          <h2 class="stage-title ztext" id="stage-2-heading">守護精靈的工作謎題</h2>
+        </div>
+        <div class="stage-head-right">
+          <button type="button" class="btn btn-speak" onclick="speakStage(2)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span class="ztext">朗讀這一關</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="goal-concept-grid">
+        <div class="info-well is-grape">
+          <strong class="ztext">學習目標</strong>
+          <p class="ztext" style="margin:0;">我能認識在圖書館幫忙大家的「圖書館阿姨／志工媽媽」，並配對她們的服務工作。</p>
+        </div>
+        <div class="info-well">
+          <strong class="ztext">知識小教室</strong>
+          <p class="ztext" style="margin:0;">圖書館裡除了圖書教師，還有一群熱心的「圖書館阿姨」或「志工媽媽」。她們幫忙借還書、整理和修補書本、指引找書，也會分享好聽的故事！</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <strong class="ztext">操作示範：怎麼做觸控配對？</strong>
+          <button type="button" class="btn btn-outline" onclick="toggleDemo(2)">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span class="ztext">看一看示範</span>
+          </button>
+        </div>
+        <div class="demo-content" id="demo-2">
+          <p class="ztext" style="margin:0;">用手指或滑鼠先點一下左邊的「工作卡片（例如：①）」，再點一下右邊對應的「工作內容」，兩張卡片就會連在一起變成紫色配對卡喔！</p>
+        </div>
+      </div>
+
+      <div class="mission-panel">
+        <div>
+          <h3 class="subhead ztext">任務一：除了圖書教師，誰會在圖書館為大家服務？</h3>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s2-who-1" onclick="selectS2Who(1)">
+              <span class="ztext">① 圖書館阿姨／志工媽媽</span>
+            </button>
+            <button type="button" class="option-pill" id="s2-who-2" onclick="selectS2Who(2)">
+              <span class="ztext">② 校門口的公車司機叔叔</span>
+            </button>
+            <button type="button" class="option-pill" id="s2-who-3" onclick="selectS2Who(3)">
+              <span class="ztext">③ 餐廳的炒菜大廚師</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead ztext">任務二：把守護幫手的工作配對起來（先點左邊，再點右邊）</h3>
+          <div class="match-board">
+            <div class="match-col" aria-label="工作稱號列表">
+              <strong class="ztext">左邊：小幫手角色</strong>
+              <button type="button" class="match-btn" id="s2-left-1" onclick="selectS2Left('1')">
+                <span class="ztext">① 借還書櫃台小幫手</span>
+                <span class="pair-tag" id="s2-ltag-1">未配對</span>
+              </button>
+              <button type="button" class="match-btn" id="s2-left-2" onclick="selectS2Left('2')">
+                <span class="ztext">② 圖書整理與修補師</span>
+                <span class="pair-tag" id="s2-ltag-2">未配對</span>
+              </button>
+              <button type="button" class="match-btn" id="s2-left-3" onclick="selectS2Left('3')">
+                <span class="ztext">③ 找書指南與故事精靈</span>
+                <span class="pair-tag" id="s2-ltag-3">未配對</span>
+              </button>
+            </div>
+            <div class="match-col" aria-label="工作內容列表">
+              <strong class="ztext">右邊：服務的工作內容</strong>
+              <button type="button" class="match-btn" id="s2-right-b" onclick="selectS2Right('b')">
+                <span class="ztext">甲、把書排回書架，修補破掉的書頁</span>
+                <span class="pair-tag" id="s2-rtag-b">空位</span>
+              </button>
+              <button type="button" class="match-btn" id="s2-right-c" onclick="selectS2Right('c')">
+                <span class="ztext">乙、指引小朋友找書，說好聽的故事</span>
+                <span class="pair-tag" id="s2-rtag-c">空位</span>
+              </button>
+              <button type="button" class="match-btn" id="s2-right-a" onclick="selectS2Right('a')">
+                <span class="ztext">丙、幫忙刷條碼借書，提醒大家按時還書</span>
+                <span class="pair-tag" id="s2-rtag-a">空位</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="btn btn-primary" onclick="checkStage2()">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span class="ztext">檢查第2關答案</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showHint(2)">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span class="ztext">我需要提示</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetStage(2)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span class="ztext">再試一次</span>
+        </button>
+      </div>
+
+      <div class="hint-box" id="hint-box-2" aria-live="polite"></div>
+      <div class="feedback-box" id="feedback-2" aria-live="polite"></div>
+      <div class="badge-unlock-banner" id="unlock-2">
+        <div style="display:flex; align-items:center; gap:var(--space-sm);">
+          <i data-lucide="heart-handshake" aria-hidden="true"></i>
+          <strong class="ztext">太棒了！你獲得「感恩小幫手」徽章！</strong>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="jumpToStage(3)">
+          <span class="ztext">前往第3關</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3 ==================== -->
+    <section class="stage-section" id="stage-3" aria-labelledby="stage-3-heading">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <span class="label-pill is-sky ztext">第3關｜位置與禮儀步驟｜徽章：小小帶路人</span>
+          <h2 class="stage-title ztext" id="stage-3-heading">校園地圖大連線</h2>
+        </div>
+        <div class="stage-head-right">
+          <button type="button" class="btn btn-speak" onclick="speakStage(3)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span class="ztext">朗讀這一關</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="goal-concept-grid">
+        <div class="info-well is-sky">
+          <strong class="ztext">學習目標</strong>
+          <p class="ztext" style="margin:0;">我能在學校地圖上找出圖書館的位置，並排出走進圖書館時的正確禮儀順序。</p>
+        </div>
+        <div class="info-well">
+          <strong class="ztext">知識小教室</strong>
+          <p class="ztext" style="margin:0;">先認識圖書館在學校的哪一樓、哪一邊，才不會迷路！走到圖書館門口時，要放慢腳步、輕聲細語，再微笑和阿姨打招呼。</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <strong class="ztext">操作示範：怎麼看校園地圖和排順序？</strong>
+          <button type="button" class="btn btn-outline" onclick="toggleDemo(3)">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span class="ztext">看一看示範</span>
+          </button>
+        </div>
+        <div class="demo-content" id="demo-3">
+          <p class="ztext" style="margin:0;">先看地圖上的文字與書本圖示，點選「圖書館」所在的位置就會畫出路線！接著照「到門口 → 走進去 → 打招呼」的順序點選卡片排好 1、2、3 步。</p>
+        </div>
+      </div>
+
+      <div class="mission-panel">
+        <div class="map-card">
+          <h3 class="subhead ztext">任務一：看「陽光國小教室地圖」，點選「圖書館」在哪裡！</h3>
+          <p class="ztext" style="margin:0;" id="s3-map-status">請從「2樓一年級教室」出發，點點看地圖上的房間，找出「圖書館」吧！</p>
+          <svg class="campus-svg" viewBox="0 0 600 280" role="img" aria-label="陽光國小教室地圖：二樓左邊是一年級教室，中間是音樂教室，右邊是有書本圖示的圖書館；一樓有健康中心、大門穿堂與學務處">
+            <rect x="8" y="8" width="584" height="264" rx="20" class="svg-paper"></rect>
+            <!-- Floor headers -->
+            <text x="26" y="42" class="svg-label" font-size="16">二樓</text>
+            <text x="26" y="178" class="svg-label" font-size="16">一樓</text>
+            <!-- 2F rooms -->
+            <g class="map-room is-start" id="map-room-g1" role="button" tabindex="0" aria-label="二樓一年級教室（起點）" onclick="selectMapRoom('g1')" onkeydown="handleMapKey(event, 'g1')">
+              <rect x="74" y="24" width="150" height="96" rx="14"></rect>
+              <text x="149" y="66" text-anchor="middle" class="svg-label" font-size="16">一年級教室</text>
+              <text x="149" y="92" text-anchor="middle" class="svg-label" font-size="13">（出發起點）</text>
+            </g>
+            <g class="map-room" id="map-room-music" role="button" tabindex="0" aria-label="二樓音樂教室" onclick="selectMapRoom('music')" onkeydown="handleMapKey(event, 'music')">
+              <rect x="242" y="24" width="150" height="96" rx="14"></rect>
+              <text x="317" y="76" text-anchor="middle" class="svg-label" font-size="16">音樂教室</text>
+            </g>
+            <g class="map-room is-library" id="map-room-lib" role="button" tabindex="0" aria-label="二樓圖書館（有書本圖示）" onclick="selectMapRoom('lib')" onkeydown="handleMapKey(event, 'lib')">
+              <rect x="410" y="24" width="164" height="96" rx="14"></rect>
+              <rect x="428" y="42" width="16" height="22" rx="3" class="svg-primary"></rect>
+              <rect x="448" y="42" width="12" height="22" rx="2" class="svg-tertiary"></rect>
+              <text x="506" y="62" text-anchor="middle" class="svg-label" font-size="17">圖書館</text>
+              <text x="492" y="94" text-anchor="middle" class="svg-label" font-size="13">（好多書架）</text>
+            </g>
+            <!-- Corridor route -->
+            <path id="s3-route-path" class="map-route-line" d="M149 128 H492"></path>
+            <!-- 1F rooms -->
+            <g class="map-room" id="map-room-health" role="button" tabindex="0" aria-label="一樓健康中心" onclick="selectMapRoom('health')" onkeydown="handleMapKey(event, 'health')">
+              <rect x="74" y="154" width="150" height="96" rx="14"></rect>
+              <text x="149" y="206" text-anchor="middle" class="svg-label" font-size="16">健康中心</text>
+            </g>
+            <g class="map-room" id="map-room-gate" role="button" tabindex="0" aria-label="一樓大門穿堂" onclick="selectMapRoom('gate')" onkeydown="handleMapKey(event, 'gate')">
+              <rect x="242" y="154" width="150" height="96" rx="14"></rect>
+              <text x="317" y="206" text-anchor="middle" class="svg-label" font-size="16">大門穿堂</text>
+            </g>
+            <g class="map-room" id="map-room-office" role="button" tabindex="0" aria-label="一樓學務處" onclick="selectMapRoom('office')" onkeydown="handleMapKey(event, 'office')">
+              <rect x="410" y="154" width="164" height="96" rx="14"></rect>
+              <text x="492" y="206" text-anchor="middle" class="svg-label" font-size="16">學務處</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <h3 class="subhead ztext">任務二：把進圖書館的 3 個禮儀步驟排對順序（點下方卡片填入）</h3>
+          <div class="step-slots" aria-label="步驟順序放置區">
+            <button type="button" class="step-slot" id="s3-slot-0" onclick="clearS3Slot(0)">
+              <strong class="ztext">第 1 步</strong>
+              <span class="ztext" id="s3-slot-text-0">（點下方卡片填入）</span>
+            </button>
+            <button type="button" class="step-slot" id="s3-slot-1" onclick="clearS3Slot(1)">
+              <strong class="ztext">第 2 步</strong>
+              <span class="ztext" id="s3-slot-text-1">（點下方卡片填入）</span>
+            </button>
+            <button type="button" class="step-slot" id="s3-slot-2" onclick="clearS3Slot(2)">
+              <strong class="ztext">第 3 步</strong>
+              <span class="ztext" id="s3-slot-text-2">（點下方卡片填入）</span>
+            </button>
+          </div>
+          <div class="option-row" style="margin-top:var(--space-md);">
+            <button type="button" class="option-pill" id="s3-card-greet" onclick="pickS3Card('greet')">
+              <span class="ztext">卡片 甲：看見圖書館阿姨微笑打招呼</span>
+            </button>
+            <button type="button" class="option-pill" id="s3-card-slow" onclick="pickS3Card('slow')">
+              <span class="ztext">卡片 乙：在門口放慢腳步不奔跑</span>
+            </button>
+            <button type="button" class="option-pill" id="s3-card-quiet" onclick="pickS3Card('quiet')">
+              <span class="ztext">卡片 丙：輕聲細語安靜走進圖書館</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="btn btn-primary" onclick="checkStage3()">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span class="ztext">檢查第3關答案</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showHint(3)">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span class="ztext">我需要提示</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetStage(3)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span class="ztext">再試一次</span>
+        </button>
+      </div>
+
+      <div class="hint-box" id="hint-box-3" aria-live="polite"></div>
+      <div class="feedback-box" id="feedback-3" aria-live="polite"></div>
+      <div class="badge-unlock-banner" id="unlock-3">
+        <div style="display:flex; align-items:center; gap:var(--space-sm);">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <strong class="ztext">太棒了！你獲得「小小帶路人」徽章！</strong>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="jumpToStage(4)">
+          <span class="ztext">前往第4關</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4 ==================== -->
+    <section class="stage-section" id="stage-4" aria-labelledby="stage-4-heading">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <span class="label-pill ztext">第4關｜情境判讀與理由｜徽章：禮貌小天使</span>
+          <h2 class="stage-title ztext" id="stage-4-heading">禮儀小法官</h2>
+        </div>
+        <div class="stage-head-right">
+          <button type="button" class="btn btn-speak" onclick="speakStage(4)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span class="ztext">朗讀這一關</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="goal-concept-grid">
+        <div class="info-well">
+          <strong class="ztext">學習目標</strong>
+          <p class="ztext" style="margin:0;">我能判斷圖書館裡的行為「可以」或「不可以」，並說明遵守禮儀和感謝幫手的理由。</p>
+        </div>
+        <div class="info-well is-grape">
+          <strong class="ztext">知識小教室</strong>
+          <p class="ztext" style="margin:0;">圖書館是大家共用的地方，輕聲細語、不飲食、愛惜書本，並記得對幫忙我們的圖書館阿姨和老師說「謝謝」，每個人都會喜歡來閱讀！</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <strong class="ztext">操作示範：怎麼當禮儀小法官？</strong>
+          <button type="button" class="btn btn-outline" onclick="toggleDemo(4)">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span class="ztext">看一看示範</span>
+          </button>
+        </div>
+        <div class="demo-content" id="demo-4">
+          <p class="ztext" style="margin:0;">先讀一讀故事，決定「可以（O）」或「不可以（✕）」，再點選「為什麼」的理由！兩題都要選才算判案完成喔。</p>
+        </div>
+      </div>
+
+      <div class="judge-list">
+        <!-- Case 1 -->
+        <div class="judge-case">
+          <h3 class="subhead ztext">情境 1：小宇在圖書館裡大聲呼叫同學，還追著跑來跑去。</h3>
+          <div class="verdict-btns">
+            <button type="button" class="verdict-btn" id="s4-c1-ok" onclick="setS4Verdict(1, 'ok')">
+              <i data-lucide="check" aria-hidden="true"></i><span class="ztext">可以 (O)</span>
+            </button>
+            <button type="button" class="verdict-btn" id="s4-c1-no" onclick="setS4Verdict(1, 'no')">
+              <i data-lucide="x" aria-hidden="true"></i><span class="ztext">不可以 (✕)</span>
+            </button>
+          </div>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s4-c1-r1" onclick="setS4Reason(1, 1)">
+              <span class="ztext">理由 A：會吵到別人看書，也可能撞倒書架受傷</span>
+            </button>
+            <button type="button" class="option-pill" id="s4-c1-r2" onclick="setS4Reason(1, 2)">
+              <span class="ztext">理由 B：圖書館本來就是跑步比賽的教室</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="judge-case">
+          <h3 class="subhead ztext">情境 2：小晴雙手接過借好的書，微笑對志工媽媽說「謝謝」。</h3>
+          <div class="verdict-btns">
+            <button type="button" class="verdict-btn" id="s4-c2-ok" onclick="setS4Verdict(2, 'ok')">
+              <i data-lucide="check" aria-hidden="true"></i><span class="ztext">可以 (O)</span>
+            </button>
+            <button type="button" class="verdict-btn" id="s4-c2-no" onclick="setS4Verdict(2, 'no')">
+              <i data-lucide="x" aria-hidden="true"></i><span class="ztext">不可以 (✕)</span>
+            </button>
+          </div>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s4-c2-r1" onclick="setS4Reason(2, 1)">
+              <span class="ztext">理由 A：在圖書館完全不能說話，連謝謝也不能說</span>
+            </button>
+            <button type="button" class="option-pill" id="s4-c2-r2" onclick="setS4Reason(2, 2)">
+              <span class="ztext">理由 B：服務人員很辛苦，有禮貌會讓大家很開心</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="judge-case">
+          <h3 class="subhead ztext">情境 3：小豪一邊喝果汁，一邊翻看圖書館的繪本。</h3>
+          <div class="verdict-btns">
+            <button type="button" class="verdict-btn" id="s4-c3-ok" onclick="setS4Verdict(3, 'ok')">
+              <i data-lucide="check" aria-hidden="true"></i><span class="ztext">可以 (O)</span>
+            </button>
+            <button type="button" class="verdict-btn" id="s4-c3-no" onclick="setS4Verdict(3, 'no')">
+              <i data-lucide="x" aria-hidden="true"></i><span class="ztext">不可以 (✕)</span>
+            </button>
+          </div>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s4-c3-r1" onclick="setS4Reason(3, 1)">
+              <span class="ztext">理由 A：飲料打翻會弄髒、弄壞大家一起看的書</span>
+            </button>
+            <button type="button" class="option-pill" id="s4-c3-r2" onclick="setS4Reason(3, 2)">
+              <span class="ztext">理由 B：果汁沾到書頁會讓書本變得更香</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="btn btn-primary" onclick="checkStage4()">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span class="ztext">檢查第4關答案</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showHint(4)">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span class="ztext">我需要提示</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetStage(4)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span class="ztext">再試一次</span>
+        </button>
+      </div>
+
+      <div class="hint-box" id="hint-box-4" aria-live="polite"></div>
+      <div class="feedback-box" id="feedback-4" aria-live="polite"></div>
+      <div class="badge-unlock-banner" id="unlock-4">
+        <div style="display:flex; align-items:center; gap:var(--space-sm);">
+          <i data-lucide="scale" aria-hidden="true"></i>
+          <strong class="ztext">太棒了！你獲得「禮貌小天使」徽章！</strong>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="jumpToStage(5)">
+          <span class="ztext">前往第5關</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5 ==================== -->
+    <section class="stage-section" id="stage-5" aria-labelledby="stage-5-heading">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <span class="label-pill is-positive ztext">第5關｜綜合模擬與證據說明｜徽章：愛閱小當家</span>
+          <h2 class="stage-title ztext" id="stage-5-heading">帶一本書回家！</h2>
+        </div>
+        <div class="stage-head-right">
+          <button type="button" class="btn btn-speak" onclick="speakStage(5)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span class="ztext">朗讀這一關</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="goal-concept-grid">
+        <div class="info-well is-sky">
+          <strong class="ztext">學習目標</strong>
+          <p class="ztext" style="margin:0;">我能模擬完成一次有禮貌的借書流程，並說出我已經完成借書且會愛護書本的證據。</p>
+        </div>
+        <div class="info-well">
+          <strong class="ztext">知識小教室</strong>
+          <p class="ztext" style="margin:0;">到圖書館借書時，選好書後帶借書證到櫃台排隊，請圖書館阿姨幫忙刷條碼，微笑說「謝謝」，並記住還書日期愛惜閱讀！</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <strong class="ztext">操作示範：模擬借書四步驟</strong>
+          <button type="button" class="btn btn-outline" onclick="toggleDemo(5)">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span class="ztext">看一看示範</span>
+          </button>
+        </div>
+        <div class="demo-content" id="demo-5">
+          <p class="ztext" style="margin:0;">先選一本你想借的故事書，接著按一下「感應示範借書證」，再選出對阿姨最有禮貌的話，最後選出「成功借書和愛書的證據」就大功告成啦！</p>
+        </div>
+      </div>
+
+      <div class="mission-panel">
+        <div>
+          <h3 class="subhead ztext">步驟 1：選一本你最想帶回家的繪本</h3>
+          <div class="choice-grid">
+            <button type="button" class="choice-card" id="s5-book-1" onclick="selectS5Book(1)">
+              <span class="choice-badge"><i data-lucide="book" aria-hidden="true"></i> <span class="ztext">繪本 1</span></span>
+              <strong class="ztext">好餓的毛毛蟲</strong>
+              <span class="ztext">看小毛毛蟲一天天吃東西變成美麗蝴蝶。</span>
+            </button>
+            <button type="button" class="choice-card" id="s5-book-2" onclick="selectS5Book(2)">
+              <span class="choice-badge"><i data-lucide="book" aria-hidden="true"></i> <span class="ztext">繪本 2</span></span>
+              <strong class="ztext">愛看書的小狐狸</strong>
+              <span class="ztext">小狐狸每天跑去森林圖書館找新故事。</span>
+            </button>
+            <button type="button" class="choice-card" id="s5-book-3" onclick="selectS5Book(3)">
+              <span class="choice-badge"><i data-lucide="book" aria-hidden="true"></i> <span class="ztext">繪本 3</span></span>
+              <strong class="ztext">星星圖書館</strong>
+              <span class="ztext">在閃亮亮的夜空下一起翻開故事書。</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scanner-box">
+          <div style="display:grid; gap:var(--space-xs);">
+            <strong class="ztext">步驟 2：使用「探險家示範通行證（無個資）」到櫃台刷條碼</strong>
+            <span class="ztext">今天不用輸入真實姓名和班級座號，直接用示範卡練習感應！</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="scanDemoCard()">
+              <i data-lucide="scan-barcode" aria-hidden="true"></i>
+              <span class="ztext">感應示範借書證</span>
+            </button>
+            <span class="scanner-status ztext" id="s5-scan-status">還沒刷條碼</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead ztext">步驟 3：借好書時，要對圖書館阿姨說什麼？</h3>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s5-say-1" onclick="selectS5Say(1)">
+              <span class="ztext">① 圖書館阿姨好，我想借這本書，謝謝您！</span>
+            </button>
+            <button type="button" class="option-pill" id="s5-say-2" onclick="selectS5Say(2)">
+              <span class="ztext">② 喂，快一點幫我借，我要走了！</span>
+            </button>
+            <button type="button" class="option-pill" id="s5-say-3" onclick="selectS5Say(3)">
+              <span class="ztext">③ 不說話，拿了書就直接跑出大門。</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead ztext">步驟 4（證據說明）：哪一個證據代表你真的完成借書又愛護書？</h3>
+          <div class="option-row">
+            <button type="button" class="option-pill" id="s5-ev-1" onclick="selectS5Ev(1)">
+              <span class="ztext">① 書已經刷過條碼並知道還書日期，我會收好書本按時歸還</span>
+            </button>
+            <button type="button" class="option-pill" id="s5-ev-2" onclick="selectS5Ev(2)">
+              <span class="ztext">② 沒有刷條碼也沒關係，可以把書永遠藏在家裡</span>
+            </button>
+            <button type="button" class="option-pill" id="s5-ev-3" onclick="selectS5Ev(3)">
+              <span class="ztext">③ 我會在圖書館的繪本上面用彩色筆塗鴉畫畫</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="btn btn-primary" onclick="checkStage5()">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span class="ztext">檢查第5關答案</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showHint(5)">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span class="ztext">我需要提示</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetStage(5)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span class="ztext">再試一次</span>
+        </button>
+      </div>
+
+      <div class="hint-box" id="hint-box-5" aria-live="polite"></div>
+      <div class="feedback-box" id="feedback-5" aria-live="polite"></div>
+      <div class="badge-unlock-banner" id="unlock-5">
+        <div style="display:flex; align-items:center; gap:var(--space-sm);">
+          <i data-lucide="book-open-check" aria-hidden="true"></i>
+          <strong class="ztext">太棒了！你獲得「愛閱小當家」徽章！</strong>
+        </div>
+        <a href="#certificate-section" class="btn btn-positive">
+          <span class="ztext">領取通關證書</span>
+          <i data-lucide="award" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATE ==================== -->
+    <section class="certificate-section" id="certificate-section" aria-labelledby="cert-heading">
+      <div class="stage-head no-print">
+        <div class="stage-head-left">
+          <span class="label-pill is-positive ztext">探險總結與榮譽</span>
+          <h2 class="stage-title ztext" id="cert-heading">五枚徽章通關證書</h2>
+        </div>
+        <button type="button" class="btn btn-speak" onclick="speakById('cert-message')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span class="ztext">朗讀證書內容</span>
+        </button>
+      </div>
+
+      <div class="certificate-frame" id="certificate-card">
+        <span class="label-pill is-grape" style="margin:0 auto;">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span class="ztext">圖1-1-2 認識圖書館的位置和服務人員</span>
+        </span>
+        <h3 class="display ztext" style="margin:0;" id="cert-title">圖書館<em>探險家</em>通關證書</h3>
+        <p class="ztext" id="cert-message" style="margin:0;">恭喜你完成全部五道關卡！你已經學會認識學校圖書館的位置，也知道要感謝辛苦的圖書館阿姨與志工媽媽，是一位有禮貌又愛閱讀的「圖書館探險家」！</p>
+
+        <div class="cert-badges-row" id="cert-badges-row">
+          <span class="cert-badge-chip is-locked" id="cert-chip-1"><i data-lucide="eye" aria-hidden="true"></i><span class="ztext">火眼金睛</span></span>
+          <span class="cert-badge-chip is-locked" id="cert-chip-2"><i data-lucide="heart-handshake" aria-hidden="true"></i><span class="ztext">感恩小幫手</span></span>
+          <span class="cert-badge-chip is-locked" id="cert-chip-3"><i data-lucide="map-pin" aria-hidden="true"></i><span class="ztext">小小帶路人</span></span>
+          <span class="cert-badge-chip is-locked" id="cert-chip-4"><i data-lucide="scale" aria-hidden="true"></i><span class="ztext">禮貌小天使</span></span>
+          <span class="cert-badge-chip is-locked" id="cert-chip-5"><i data-lucide="book-open-check" aria-hidden="true"></i><span class="ztext">愛閱小當家</span></span>
+        </div>
+
+        <div class="cert-signature-line">
+          <span class="ztext" id="cert-status-line">目前進度：還差 5 枚徽章就可以正式解鎖這張證書喔！</span>
+          <div style="margin-top:var(--space-sm);" class="ztext">探險家手寫簽名欄：_________________________（列印後自己寫名字）</div>
+        </div>
+      </div>
+
+      <div class="stage-controls no-print">
+        <button type="button" class="btn btn-primary" id="btn-print-cert" onclick="printCertificate()" disabled>
+          <i data-lucide="printer" aria-hidden="true"></i>
+          <span class="ztext">列印我的通關證書</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="btn-reset-all" onclick="resetAllProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span class="ztext">全部重新探險</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note no-print">
+      <p style="margin:0;">資料來源與教學依據：教育部增置國小圖書教師輔導與教育訓練計畫〈圖1-1-2 認識圖書館的位置和服務人員〉教案與教學簡報（設計者：圖書館利用小組／臺中市九德國小廖英秀老師等）。本網站採零個資設計，不蒐集姓名、班級、座號或任何個人資料。</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== ZHUYIN DICTIONARY (MOE Taiwan) ==================== */
+    var WORD_ZHUYIN = {
+      '圖書館': ['ㄊㄨˊ', 'ㄕㄨ', 'ㄍㄨㄢˇ'],
+      '圖書教師': ['ㄊㄨˊ', 'ㄕㄨ', 'ㄐㄧㄠˋ', 'ㄕ'],
+      '了解': ['ㄌㄧㄠˇ', 'ㄐㄧㄝˇ'],
+      '為大家': ['ㄨㄟˋ', 'ㄉㄚˋ', 'ㄐㄧㄚ'],
+      '為什麼': ['ㄨㄟˋ', 'ㄕㄣˊ', 'ㄇㄜ˙'],
+      '什麼': ['ㄕㄣˊ', 'ㄇㄜ˙'],
+      '怎麼': ['ㄗㄣˇ', 'ㄇㄜ˙'],
+      '應該': ['ㄧㄥ', 'ㄍㄞ'],
+      '一年級': ['ㄧˋ', 'ㄋㄧㄢˊ', 'ㄐㄧˊ'],
+      '低年級': ['ㄉㄧ', 'ㄋㄧㄢˊ', 'ㄐㄧˊ'],
+      '第一關': ['ㄉㄧˋ', 'ㄧ', 'ㄍㄨㄢ'],
+      '第1關': ['ㄉㄧˋ', '1', 'ㄍㄨㄢ'],
+      '第2關': ['ㄉㄧˋ', '2', 'ㄍㄨㄢ'],
+      '第3關': ['ㄉㄧˋ', '3', 'ㄍㄨㄢ'],
+      '第4關': ['ㄉㄧˋ', '4', 'ㄍㄨㄢ'],
+      '第5關': ['ㄉㄧˋ', '5', 'ㄍㄨㄢ'],
+      '一本': ['ㄧˋ', 'ㄅㄣˇ'],
+      '一張': ['ㄧˋ', 'ㄓㄤ'],
+      '一排排': ['ㄧˋ', 'ㄆㄞˊ', 'ㄆㄞˊ'],
+      '一起': ['ㄧˋ', 'ㄑㄧˇ'],
+      '一天天': ['ㄧˋ', 'ㄊㄧㄢ', 'ㄊㄧㄢ'],
+      '一次': ['ㄧˊ', 'ㄘˋ'],
+      '一句': ['ㄧˊ', 'ㄐㄩˋ'],
+      '一樣': ['ㄧˊ', 'ㄧㄤˋ'],
+      '一群': ['ㄧˋ', 'ㄑㄩㄣˊ'],
+      '一樓': ['ㄧˋ', 'ㄌㄡˊ'],
+      '二樓': ['ㄦˋ', 'ㄌㄡˊ'],
+      '一邊': ['ㄧˋ', 'ㄅㄧㄢ'],
+      '不一樣': ['ㄅㄨˋ', 'ㄧˊ', 'ㄧㄤˋ'],
+      '不可以': ['ㄅㄨˋ', 'ㄎㄜˇ', 'ㄧˇ'],
+      '不奔跑': ['ㄅㄨˋ', 'ㄅㄣ', 'ㄆㄠˇ'],
+      '不折頁': ['ㄅㄨˋ', 'ㄓㄜˊ', 'ㄧㄝˋ'],
+      '不舒服': ['ㄅㄨˋ', 'ㄕㄨ', 'ㄈㄨˊ'],
+      '不說話': ['ㄅㄨˋ', 'ㄕㄨㄛ', 'ㄏㄨㄚˋ'],
+      '不會': ['ㄅㄨˊ', 'ㄏㄨㄟˋ'],
+      '不用': ['ㄅㄨˊ', 'ㄩㄥˋ'],
+      '角色': ['ㄐㄩㄝˊ', 'ㄙㄜˋ'],
+      '因為': ['ㄧㄣ', 'ㄨㄟˋ'],
+      '故事': ['ㄍㄨˋ', 'ㄕˋ'],
+      '還要': ['ㄏㄞˊ', 'ㄧㄠˋ'],
+      '還有': ['ㄏㄞˊ', 'ㄧㄡˇ'],
+      '還差': ['ㄏㄞˊ', 'ㄔㄚ'],
+      '還書': ['ㄏㄨㄢˊ', 'ㄕㄨ'],
+      '借還書': ['ㄐㄧㄝˋ', 'ㄏㄨㄢˊ', 'ㄕㄨ'],
+      '歸還': ['ㄍㄨㄟ', 'ㄏㄨㄢˊ'],
+      '大聲': ['ㄉㄚˋ', 'ㄕㄥ'],
+      '好看': ['ㄏㄠˇ', 'ㄎㄢˋ'],
+      '好聽': ['ㄏㄠˇ', 'ㄊㄧㄥ'],
+      '好多': ['ㄏㄠˇ', 'ㄉㄨㄛ'],
+      '收好': ['ㄕㄡ', 'ㄏㄠˇ'],
+      '準備好': ['ㄓㄨㄣˇ', 'ㄅㄟˋ', 'ㄏㄠˇ'],
+      '看一看': ['ㄎㄢˋ', 'ㄧˊ', 'ㄎㄢˋ'],
+      '找一找': ['ㄓㄠˇ', 'ㄧˋ', 'ㄓㄠˇ'],
+      '想一想': ['ㄒㄧㄤˇ', 'ㄧˋ', 'ㄒㄧㄤˇ'],
+      '點點看': ['ㄉㄧㄢˇ', 'ㄉㄧㄢˇ', 'ㄎㄢˋ'],
+      '快一點': ['ㄎㄨㄞˋ', 'ㄧˋ', 'ㄉㄧㄢˇ'],
+      '大功告成': ['ㄉㄚˋ', 'ㄍㄨㄥ', 'ㄍㄠˋ', 'ㄔㄥˊ'],
+      '大廚師': ['ㄉㄚˋ', 'ㄔㄨˊ', 'ㄕ'],
+      '音樂教室': ['ㄧㄣ', 'ㄩㄝˋ', 'ㄐㄧㄠˋ', 'ㄕˋ'],
+      '愛閱小當家': ['ㄞˋ', 'ㄩㄝˋ', 'ㄒㄧㄠˇ', 'ㄉㄤ', 'ㄐㄧㄚ'],
+      '當禮儀小法官': ['ㄉㄤ', 'ㄌㄧˇ', 'ㄧˊ', 'ㄒㄧㄠˇ', 'ㄈㄚˇ', 'ㄍㄨㄢ'],
+      '看書': ['ㄎㄢˋ', 'ㄕㄨ'],
+      '發現': ['ㄈㄚ', 'ㄒㄧㄢˋ'],
+      '出發': ['ㄔㄨ', 'ㄈㄚ'],
+      '打翻': ['ㄉㄚˇ', 'ㄈㄢ'],
+      '健康中心': ['ㄐㄧㄢˋ', 'ㄎㄤ', 'ㄓㄨㄥ', 'ㄒㄧㄣ'],
+      '弄髒': ['ㄋㄨㄥˋ', 'ㄗㄤ'],
+      '弄壞': ['ㄋㄨㄥˋ', 'ㄏㄨㄞˋ'],
+      '排隊': ['ㄆㄞˊ', 'ㄉㄨㄟˋ'],
+      '排對': ['ㄆㄞˊ', 'ㄉㄨㄟˋ'],
+      '排好': ['ㄆㄞˊ', 'ㄏㄠˇ'],
+      '著急': ['ㄓㄠˊ', 'ㄐㄧˊ'],
+      '接著': ['ㄐㄧㄝ', 'ㄓㄜ˙'],
+      '追著': ['ㄓㄨㄟ', 'ㄓㄜ˙'],
+      '放著': ['ㄈㄤˋ', 'ㄓㄜ˙'],
+      '刷過': ['ㄕㄨㄚ', 'ㄍㄨㄛˋ'],
+      '接過': ['ㄐㄧㄝ', 'ㄍㄨㄛˋ'],
+      '行嗎': ['ㄒㄧㄥˊ', 'ㄇㄚ˙'],
+      '阿姨': ['ㄚ', 'ㄧˊ'],
+      '媽媽': ['ㄇㄚ', 'ㄇㄚ˙'],
+      '謝謝': ['ㄒㄧㄝˋ', 'ㄒㄧㄝ˙'],
+      '叔叔': ['ㄕㄨ', 'ㄕㄨ˙'],
+      '朋友': ['ㄆㄥˊ', 'ㄧㄡˇ'],
+      '自己': ['ㄗˋ', 'ㄐㄧˇ'],
+      '我們': ['ㄨㄛˇ', 'ㄇㄣ˙'],
+      '你們': ['ㄋㄧˇ', 'ㄇㄣ˙'],
+      '她們': ['ㄊㄚ', 'ㄇㄣ˙'],
+      '他們': ['ㄊㄚ', 'ㄇㄣ˙'],
+      '東西': ['ㄉㄨㄥ', 'ㄒㄧ'],
+      '時候': ['ㄕˊ', 'ㄏㄡ˙'],
+      '名字': ['ㄇㄧㄥˊ', 'ㄗˋ'],
+      '快樂': ['ㄎㄨㄞˋ', 'ㄌㄜˋ'],
+      '開心': ['ㄎㄞ', 'ㄒㄧㄣ'],
+      '重新': ['ㄔㄨㄥˊ', 'ㄒㄧㄣ'],
+      '輕聲細語': ['ㄑㄧㄥ', 'ㄕㄥ', 'ㄒㄧˋ', 'ㄩˇ'],
+      '營養午餐': ['ㄧㄥˊ', 'ㄧㄤˇ', 'ㄨˇ', 'ㄘㄢ'],
+      '熱騰騰': ['ㄖㄜˋ', 'ㄊㄥˊ', 'ㄊㄥˊ'],
+      '量體溫': ['ㄌㄧㄤˊ', 'ㄊㄧˇ', 'ㄨㄣ'],
+      '跑來跑去': ['ㄆㄠˇ', 'ㄌㄞˊ', 'ㄆㄠˇ', 'ㄑㄩˋ'],
+      '毛毛蟲': ['ㄇㄠˊ', 'ㄇㄠ˙', 'ㄔㄨㄥˊ'],
+      '閃亮亮': ['ㄕㄢˇ', 'ㄌㄧㄤˋ', 'ㄌㄧㄤˋ']
+    };
+
+    var CHAR_ZHUYIN = {
+      '一': 'ㄧ', '乙': 'ㄧˇ', '上': 'ㄕㄤˋ', '下': 'ㄒㄧㄚˋ', '不': 'ㄅㄨˋ',
+      '中': 'ㄓㄨㄥ', '主': 'ㄓㄨˇ', '也': 'ㄧㄝˇ', '了': 'ㄌㄜ˙', '事': 'ㄕˋ',
+      '二': 'ㄦˋ', '亮': 'ㄌㄧㄤˋ', '人': 'ㄖㄣˊ', '什': 'ㄕㄣˊ', '今': 'ㄐㄧㄣ',
+      '他': 'ㄊㄚ', '以': 'ㄧˇ', '任': 'ㄖㄣˋ', '休': 'ㄒㄧㄡ', '位': 'ㄨㄟˋ',
+      '低': 'ㄉㄧ', '體': 'ㄊㄧˇ', '作': 'ㄗㄨㄛˋ', '你': 'ㄋㄧˇ', '使': 'ㄕˇ',
+      '來': 'ㄌㄞˊ', '例': 'ㄌㄧˋ', '保': 'ㄅㄠˇ', '個': 'ㄍㄜˋ', '借': 'ㄐㄧㄝˋ',
+      '假': 'ㄐㄧㄚˇ', '做': 'ㄗㄨㄛˋ', '停': 'ㄊㄧㄥˊ', '健': 'ㄐㄧㄢˋ', '像': 'ㄒㄧㄤˋ',
+      '儀': 'ㄧˊ', '先': 'ㄒㄧㄢ', '光': 'ㄍㄨㄤ', '全': 'ㄑㄩㄢˊ', '公': 'ㄍㄨㄥ',
+      '共': 'ㄍㄨㄥˋ', '其': 'ㄑㄧˊ', '具': 'ㄐㄩˋ', '典': 'ㄉㄧㄢˇ', '再': 'ㄗㄞˋ',
+      '出': 'ㄔㄨ', '分': 'ㄈㄣ', '別': 'ㄅㄧㄝˊ', '到': 'ㄉㄠˋ', '制': 'ㄓˋ',
+      '刷': 'ㄕㄨㄚ', '前': 'ㄑㄧㄢˊ', '功': 'ㄍㄨㄥ', '加': 'ㄐㄧㄚ', '助': 'ㄓㄨˋ',
+      '動': 'ㄉㄨㄥˋ', '務': 'ㄨˋ', '區': 'ㄑㄩ', '十': 'ㄕˊ', '千': 'ㄑㄧㄢ',
+      '午': 'ㄨˇ', '卡': 'ㄎㄚˇ', '印': 'ㄧㄣˋ', '原': 'ㄩㄢˊ', '去': 'ㄑㄩˋ',
+      '又': 'ㄧㄡˋ', '友': 'ㄧㄡˇ', '及': 'ㄐㄧˊ', '取': 'ㄑㄩˇ', '受': 'ㄕㄡˋ',
+      '口': 'ㄎㄡˇ', '句': 'ㄐㄩˋ', '只': 'ㄓˇ', '叫': 'ㄐㄧㄠˋ', '可': 'ㄎㄜˇ',
+      '台': 'ㄊㄞˊ', '右': 'ㄧㄡˋ', '吃': 'ㄔ', '各': 'ㄍㄜˋ', '合': 'ㄏㄜˊ',
+      '同': 'ㄊㄨㄥˊ', '名': 'ㄇㄧㄥˊ', '吸': 'ㄒㄧ', '吹': 'ㄔㄨㄟ', '告': 'ㄍㄠˋ',
+      '員': 'ㄩㄢˊ', '呢': 'ㄋㄜ˙', '呼': 'ㄏㄨ', '味': 'ㄨㄟˋ', '和': 'ㄏㄢˋ',
+      '品': 'ㄆㄧㄣˇ', '員': 'ㄩㄢˊ', '哦': 'ㄛˊ', '哪': 'ㄋㄚˇ', '哭': 'ㄎㄨ',
+      '唱': 'ㄔㄤˋ', '問': 'ㄨㄣˋ', '喜': 'ㄒㄧˇ', '喝': 'ㄏㄜ', '喂': 'ㄨㄟˋ',
+      '喔': 'ㄛ', '器': 'ㄑㄧˋ', '四': 'ㄙˋ', '回': 'ㄏㄨㄟˊ', '因': 'ㄧㄣ',
+      '園': 'ㄩㄢˊ', '圖': 'ㄊㄨˊ', '團': 'ㄊㄨㄢˊ', '在': 'ㄗㄞˋ', '地': 'ㄉㄧˋ',
+      '坐': 'ㄗㄨㄛˋ', '基': 'ㄐㄧ', '堂': 'ㄊㄤˊ', '場': 'ㄔㄤˇ', '填': 'ㄊㄧㄢˊ',
+      '壞': 'ㄏㄨㄞˋ', '士': 'ㄕˋ', '大': 'ㄉㄚˋ', '天': 'ㄊㄧㄢ', '太': 'ㄊㄞˋ',
+      '女': 'ㄋㄩˇ', '好': 'ㄏㄠˇ', '如': 'ㄖㄨˊ', '媽': 'ㄇㄚ', '字': 'ㄗˋ',
+      '孩': 'ㄏㄞˊ', '學': 'ㄒㄩㄝˊ', '守': 'ㄕㄡˇ', '安': 'ㄢ', '完': 'ㄨㄢˊ',
+      '定': 'ㄉㄧㄥˋ', '室': 'ㄕˋ', '家': 'ㄐㄧㄚ', '實': 'ㄕˊ', '察': 'ㄔㄚˊ',
+      '對': 'ㄉㄨㄟˋ', '小': 'ㄒㄧㄠˇ', '就': 'ㄐㄧㄡˋ', '層': 'ㄘㄥˊ', '屋': 'ㄨ',
+      '工': 'ㄍㄨㄥ', '左': 'ㄗㄨㄛˇ', '己': 'ㄐㄧˇ', '已': 'ㄧˇ', '市': 'ㄕˋ',
+      '師': 'ㄕ', '常': 'ㄔㄤˊ', '幫': 'ㄅㄤ', '年': 'ㄋㄧㄢˊ', '序': 'ㄒㄩˋ',
+      '應': 'ㄧㄥ', '康': 'ㄎㄤ', '建': 'ㄐㄧㄢˋ', '開': 'ㄎㄞ', '弄': 'ㄋㄨㄥˋ',
+      '引': 'ㄧㄣˇ', '張': 'ㄓㄤ', '強': 'ㄑㄧㄤˊ', '當': 'ㄉㄤ', '影': 'ㄧㄥˇ',
+      '待': 'ㄉㄞˋ', '很': 'ㄏㄣˇ', '律': 'ㄌㄩˋ', '得': 'ㄉㄜˊ', '從': 'ㄘㄨㄥˊ',
+      '微': 'ㄨㄟˊ', '心': 'ㄒㄧㄣ', '忘': 'ㄨㄤˋ', '快': 'ㄎㄨㄞˋ', '怎': 'ㄗㄣˇ',
+      '思': 'ㄙ', '急': 'ㄐㄧˊ', '情': 'ㄑㄧㄥˊ', '感': 'ㄍㄢˇ', '慢': 'ㄇㄢˋ',
+      '成': 'ㄔㄥˊ', '我': 'ㄨㄛˇ', '或': 'ㄏㄨㄛˋ', '找': 'ㄓㄠˇ', '把': 'ㄅㄚˇ',
+      '拉': 'ㄌㄚ', '拍': 'ㄆㄞ', '拿': 'ㄋㄚˊ', '指': 'ㄓˇ', '按': 'ㄢˋ',
+      '挑': 'ㄊㄧㄠ', '探': 'ㄊㄢˋ', '接': 'ㄐㄧㄝ', '換': 'ㄏㄨㄢˋ', '描': 'ㄇㄧㄠˊ',
+      '提': 'ㄊㄧˊ', '擦': 'ㄘㄚ', '放': 'ㄈㄤˋ', '故': 'ㄍㄨˋ', '教': 'ㄐㄧㄠˋ',
+      '整': 'ㄓㄥˇ', '新': 'ㄒㄧㄣ', '方': 'ㄈㄤ', '旗': 'ㄑㄧˊ', '日': 'ㄖˋ',
+      '早': 'ㄗㄠˇ', '明': 'ㄇㄧㄥˊ', '星': 'ㄒㄧㄥ', '是': 'ㄕˋ', '時': 'ㄕˊ',
+      '書': 'ㄕㄨ', '最': 'ㄗㄨㄟˋ', '會': 'ㄏㄨㄟˋ', '月': 'ㄩㄝˋ', '有': 'ㄧㄡˇ',
+      '服': 'ㄈㄨˊ', '朗': 'ㄌㄤˇ', '本': 'ㄅㄣˇ', '條': 'ㄊㄧㄠˊ', '來': 'ㄌㄞˊ',
+      '板': 'ㄅㄢˇ', '果': 'ㄍㄨㄛˇ', '架': 'ㄐㄧㄚˋ', '查': 'ㄔㄚˊ', '校': 'ㄒㄧㄠˋ',
+      '案': 'ㄢˋ', '桌': 'ㄓㄨㄛ', '椅': 'ㄧˇ', '樂': 'ㄌㄜˋ', '樓': 'ㄌㄡˊ',
+      '標': 'ㄅㄧㄠ', '樣': 'ㄧㄤˋ', '歡': 'ㄏㄨㄢ', '步': 'ㄅㄨˋ', '每': 'ㄇㄟˇ',
+      '比': 'ㄅㄧˇ', '民': 'ㄇㄧㄣˊ', '水': 'ㄕㄨㄟˇ', '汁': 'ㄓ', '永': 'ㄩㄥˇ',
+      '法': 'ㄈㄚˇ', '注': 'ㄓㄨˋ', '活': 'ㄏㄨㄛˊ', '流': 'ㄌㄧㄡˊ', '測': 'ㄘㄜˋ',
+      '溫': 'ㄨㄣ', '滿': 'ㄇㄢˇ', '演': 'ㄧㄢˇ', '漢': 'ㄏㄢˋ', '火': 'ㄏㄨㄛˇ',
+      '燈': 'ㄉㄥ', '熱': 'ㄖㄜˋ', '愛': 'ㄞˋ', '版': 'ㄅㄢˇ', '牌': 'ㄆㄞˊ',
+      '物': 'ㄨˋ', '特': 'ㄊㄜˋ', '理': 'ㄌㄧˇ', '班': 'ㄅㄢ', '球': 'ㄑㄧㄡˊ',
+      '生': 'ㄕㄥ', '用': 'ㄩㄥˋ', '畫': 'ㄏㄨㄚˋ', '病': 'ㄅㄧㄥˋ', '發': 'ㄈㄚ',
+      '的': 'ㄉㄜ˙', '看': 'ㄎㄢˋ', '眼': 'ㄧㄢˇ', '知': 'ㄓ', '示': 'ㄕˋ',
+      '禮': 'ㄌㄧˇ', '程': 'ㄔㄥˊ', '空': 'ㄎㄨㄥ', '穿': 'ㄔㄨㄢ', '立': 'ㄌㄧˋ',
+      '站': 'ㄓㄢˋ', '第': 'ㄉㄧˋ', '筆': 'ㄅㄧˇ', '等': 'ㄉㄥˇ', '答': 'ㄉㄚˊ',
+      '精': 'ㄐㄧㄥ', '紙': 'ㄓˇ', '素': 'ㄙㄨˋ', '細': 'ㄒㄧˋ', '組': 'ㄗㄨˇ',
+      '經': 'ㄐㄧㄥ', '綠': 'ㄌㄩˋ', '維': 'ㄨㄟˊ', '線': 'ㄒㄧㄢˋ', '練': 'ㄌㄧㄢˋ',
+      '翻': 'ㄈㄢ', '老': 'ㄌㄠˇ', '考': 'ㄎㄠˇ', '者': 'ㄓㄜˇ', '而': 'ㄦˊ',
+      '聊': 'ㄌㄧㄠˊ', '聚': 'ㄐㄩˋ', '能': 'ㄋㄥˊ', '自': 'ㄗˋ', '舒': 'ㄕㄨ',
+      '色': 'ㄙㄜˋ', '花': 'ㄏㄨㄚ', '落': 'ㄌㄨㄛˋ', '著': 'ㄓㄜ˙', '藏': 'ㄘㄤˊ',
+      '藥': 'ㄧㄠˋ', '處': 'ㄔㄨˋ', '號': 'ㄏㄠˋ', '蟲': 'ㄔㄨㄥˊ', '行': 'ㄒㄧㄥˊ',
+      '表': 'ㄅㄧㄠˇ', '裝': 'ㄓㄨㄤ', '裡': 'ㄌㄧˇ', '補': 'ㄅㄨˇ', '要': 'ㄧㄠˋ',
+      '見': 'ㄐㄧㄢˋ', '規': 'ㄍㄨㄟ', '視': 'ㄕˋ', '解': 'ㄐㄧㄝˇ', '計': 'ㄐㄧˋ',
+      '記': 'ㄐㄧˋ', '設': 'ㄕㄜˋ', '許': 'ㄒㄩˇ', '訴': 'ㄙㄨˋ', '評': 'ㄆㄧㄥˊ',
+      '詞': 'ㄘˊ', '試': 'ㄕˋ', '話': 'ㄏㄨㄚˋ', '該': 'ㄍㄞ', '詳': 'ㄒㄧㄤˊ',
+      '認': 'ㄖㄣˋ', '語': 'ㄩˇ', '說': 'ㄕㄨㄛ', '課': 'ㄎㄜˋ', '誰': 'ㄕㄟˊ',
+      '調': 'ㄊㄧㄠˊ', '談': 'ㄊㄢˊ', '請': 'ㄑㄧㄥˇ', '讀': 'ㄉㄨˊ', '變': 'ㄅㄧㄢˋ',
+      '資': 'ㄗ', '賽': 'ㄙㄞˋ', '走': 'ㄗㄡˇ', '起': 'ㄑㄧˇ', '跑': 'ㄆㄠˇ',
+      '身': 'ㄕㄣ', '車': 'ㄔㄜ', '輕': 'ㄑㄧㄥ', '輝': 'ㄏㄨㄟ', '辨': 'ㄅㄧㄢˋ',
+      '邊': 'ㄅㄧㄢ', '過': 'ㄍㄨㄛˋ', '道': 'ㄉㄠˋ', '還': 'ㄏㄞˊ', '那': 'ㄋㄚˋ',
+      '部': 'ㄅㄨˋ', '都': 'ㄉㄡ', '配': 'ㄆㄟˋ', '重': 'ㄔㄨㄥˊ', '野': 'ㄧㄝˇ',
+      '量': 'ㄌㄧㄤˊ', '金': 'ㄐㄧㄣ', '針': 'ㄓㄣ', '鐘': 'ㄓㄨㄥ', '門': 'ㄇㄣˊ',
+      '閃': 'ㄕㄢˇ', '開': 'ㄎㄞ', '間': 'ㄐㄧㄢ', '關': 'ㄍㄨㄢ', '阿': 'ㄚ',
+      '除': 'ㄔㄨˊ', '陪': 'ㄆㄟˊ', '雙': 'ㄕㄨㄤ', '雜': 'ㄗㄚˊ', '離': 'ㄌㄧˊ',
+      '需': 'ㄒㄩ', '靜': 'ㄐㄧㄥˋ', '音': 'ㄧㄣ', '頁': 'ㄧㄝˋ', '順': 'ㄕㄨㄣˋ',
+      '題': 'ㄊㄧˊ', '顏': 'ㄧㄢˊ', '風': 'ㄈㄥ', '飛': 'ㄈㄟ', '食': 'ㄕˊ',
+      '飲': 'ㄧㄣˇ', '飯': 'ㄈㄢˋ', '館': 'ㄍㄨㄢˇ', '首': 'ㄕㄡˇ', '香': 'ㄒㄧㄤ',
+      '馬': 'ㄇㄚˇ', '驗': 'ㄧㄢˋ', '體': 'ㄊㄧˇ', '高': 'ㄍㄠ', '點': 'ㄉㄧㄢˇ',
+      '齊': 'ㄑㄧˊ', '龍': 'ㄌㄨㄥˊ', '嗎': 'ㄇㄚ˙', '吧': 'ㄅㄚ˙', '啦': 'ㄌㄚ˙',
+      '喔': 'ㄛ', '呀': 'ㄧㄚ˙', '啊': 'ㄚ˙', '繪': 'ㄏㄨㄟˋ', '謎': 'ㄇㄧˊ',
+      '證': 'ㄓㄥˋ', '據': 'ㄐㄩˋ', '判': 'ㄆㄢˋ', '斷': 'ㄉㄨㄢˋ', '由': 'ㄧㄡˊ',
+      '靈': 'ㄌㄧㄥˊ', '護': 'ㄏㄨˋ', '惜': 'ㄒㄧˊ', '珍': 'ㄓㄣ', '貴': 'ㄍㄨㄟˋ',
+      '彩': 'ㄘㄞˇ', '塗': 'ㄊㄨˊ', '鴉': 'ㄧㄚ', '寫': 'ㄒㄧㄝˇ', '姓': 'ㄒㄧㄥˋ',
+      '座': 'ㄗㄨㄛˋ', '零': 'ㄌㄧㄥˊ', '蒐': 'ㄙㄡ', '集': 'ㄐㄧˊ', '枚': 'ㄇㄟˊ',
+      '徽': 'ㄏㄨㄟ', '章': 'ㄓㄤ', '榮': 'ㄖㄨㄥˊ', '譽': 'ㄩˋ', '稱': 'ㄔㄥ',
+      '列': 'ㄌㄧㄝˋ', '手': 'ㄕㄡˇ', '欄': 'ㄌㄢˊ', '簽': 'ㄑㄧㄢ', '差': 'ㄔㄚ',
+      '正': 'ㄓㄥˋ', '式': 'ㄕˋ', '鎖': 'ㄙㄨㄛˇ', '並': 'ㄅㄧㄥˋ', '且': 'ㄑㄧㄝˇ',
+      '雖': 'ㄙㄨㄟ', '然': 'ㄖㄢˊ', '但': 'ㄉㄢˋ', '很': 'ㄏㄣˇ', '多': 'ㄉㄨㄛ',
+      '少': 'ㄕㄠˇ', '這': 'ㄓㄜˋ', '些': 'ㄒㄧㄝ', '每': 'ㄇㄟˇ', '跟': 'ㄍㄣ',
+      '給': 'ㄍㄟˇ', '帶': 'ㄉㄞˋ', '路': 'ㄌㄨˋ', '連': 'ㄌㄧㄢˊ', '睛': 'ㄐㄧㄥ',
+      '恩': 'ㄣ', '使': 'ㄕˇ', '閱': 'ㄩㄝˋ', '迎': 'ㄧㄥˊ', '尋': 'ㄒㄩㄣˊ',
+      '秘': 'ㄇㄧˋ', '謎': 'ㄇㄧˊ', '關': 'ㄍㄨㄢ', '卡': 'ㄎㄚˇ', '隊': 'ㄉㄨㄟˋ',
+      '長': 'ㄓㄤˇ', '師': 'ㄕ', '母': 'ㄇㄨˇ', '專': 'ㄓㄨㄢ', '煮': 'ㄓㄨˇ',
+      '籃': 'ㄌㄢˊ', '足': 'ㄗㄨˊ', '踢': 'ㄊㄧ', '比': 'ㄅㄧˇ', '醫': 'ㄧ',
+      '床': 'ㄔㄨㄤˊ', '舒': 'ㄕㄨ', '服': 'ㄈㄨˊ', '司': 'ㄙ', '機': 'ㄐㄧ',
+      '炒': 'ㄔㄠˇ', '菜': 'ㄘㄞˋ', '廚': 'ㄔㄨˊ', '甲': 'ㄐㄧㄚˇ', '丙': 'ㄅㄧㄥˇ',
+      '空': 'ㄎㄨㄥ', '未': 'ㄨㄟˋ', '排': 'ㄆㄞˊ', '破': 'ㄆㄛˋ', '除': 'ㄔㄨˊ',
+      '示': 'ㄕˋ', '範': 'ㄈㄢˋ', '陽': 'ㄧㄤˊ', '迷': 'ㄇㄧˊ', '走': 'ㄗㄡˇ',
+      '進': 'ㄐㄧㄣˋ', '笑': 'ㄒㄧㄠˋ', '打': 'ㄉㄚˇ', '招': 'ㄓㄠ', '宇': 'ㄩˇ',
+      '晴': 'ㄑㄧㄥˊ', '豪': 'ㄏㄠˊ', '撞': 'ㄓㄨㄤˋ', '倒': 'ㄉㄠˇ', '傷': 'ㄕㄤ',
+      '暖': 'ㄋㄨㄢˇ', '髒': 'ㄗㄤ', '沾': 'ㄓㄢ', '更': 'ㄍㄥˋ', '狐': 'ㄏㄨˊ',
+      '狸': 'ㄌㄧˊ', '森': 'ㄙㄣ', '林': 'ㄌㄧㄣˊ', '蝴': 'ㄏㄨˊ', '蝶': 'ㄉㄧㄝˊ',
+      '美': 'ㄇㄟˇ', '麗': 'ㄌㄧˋ', '夜': 'ㄧㄝˋ', '條': 'ㄊㄧㄠˊ', '碼': 'ㄇㄚˇ',
+      '與': 'ㄩˇ', '輸': 'ㄕㄨ', '聽': 'ㄊㄧㄥ', '始': 'ㄕˇ', '準': 'ㄓㄨㄣˇ',
+      '備': 'ㄅㄟˋ', '神': 'ㄕㄣˊ', '國': 'ㄍㄨㄛˊ', '操': 'ㄘㄠ', '角': 'ㄐㄧㄠˇ',
+      '櫃': 'ㄍㄨㄟˋ', '掉': 'ㄉㄧㄠˋ', '南': 'ㄋㄢˊ', '講': 'ㄐㄧㄤˇ', '腳': 'ㄐㄧㄠˇ',
+      '嗶': 'ㄅㄧ', '餓': 'ㄜˋ', '持': 'ㄔˊ', '醒': 'ㄒㄧㄥˇ', '潔': 'ㄐㄧㄝˊ',
+      '濕': 'ㄕ', '登': 'ㄉㄥ', '袋': 'ㄉㄞˋ', '包': 'ㄅㄠ', '祝': 'ㄓㄨˋ',
+      '賀': 'ㄏㄜˋ', '跳': 'ㄊㄧㄠˋ', '拿': 'ㄋㄚˊ', '依': 'ㄧ', '擇': 'ㄗㄜˊ',
+      '總': 'ㄗㄨㄥˇ', '結': 'ㄐㄧㄝˊ', '具': 'ㄐㄩˋ', '止': 'ㄓˇ', '算': 'ㄙㄨㄢˋ',
+      '決': 'ㄐㄩㄝˊ', '定': 'ㄉㄧㄥˋ', '件': 'ㄐㄧㄢˋ', '為': 'ㄨㄟˋ', '禮': 'ㄌㄧˇ',
+      '貌': 'ㄇㄠˋ', '使': 'ㄕˇ', '恩': 'ㄣ', '序': 'ㄒㄩˋ', '迷': 'ㄇㄧˊ',
+      '期': 'ㄑㄧˊ', '按': 'ㄢˋ', '還': 'ㄏㄨㄢˊ', '沒': 'ㄇㄟˊ', '選': 'ㄒㄩㄢˇ',
+      '您': 'ㄋㄧㄣˊ', '直': 'ㄓˊ', '注': 'ㄓㄨˋ', '速': 'ㄙㄨˋ', '慢': 'ㄇㄢˋ',
+      '右': 'ㄧㄡˋ', '側': 'ㄘㄜˋ', '開': 'ㄎㄞ', '啟': 'ㄑㄧˇ', '閉': 'ㄅㄧˋ',
+      '收': 'ㄕㄡ', '冊': 'ㄘㄜˋ', '待': 'ㄉㄞˋ', '挑': 'ㄊㄧㄠ', '戰': 'ㄓㄢˋ',
+      '獲': 'ㄏㄨㄛˋ', '過': 'ㄍㄨㄛˋ', '通': 'ㄊㄨㄥ', '恭': 'ㄍㄨㄥ', '棒': 'ㄅㄤˋ',
+      '厲': 'ㄌㄧˋ', '害': 'ㄏㄞˋ', '錯': 'ㄘㄨㄛˋ', '誤': 'ㄨˋ', '確': 'ㄑㄩㄝˋ',
+      '全': 'ㄑㄩㄢˊ', '部': 'ㄅㄨˋ', '重': 'ㄔㄨㄥˊ', '試': 'ㄕˋ', '再': 'ㄗㄞˋ',
+      '往': 'ㄨㄤˇ', '前': 'ㄑㄧㄢˊ', '領': 'ㄌㄧㄥˇ', '目': 'ㄇㄨˋ', '標': 'ㄅㄧㄠ',
+      '識': 'ㄕˋ', '概': 'ㄍㄞˋ', '念': 'ㄋㄧㄢˋ', '綜': 'ㄗㄨㄥˋ', '合': 'ㄏㄜˊ',
+      '模': 'ㄇㄛˊ', '擬': 'ㄋㄧˇ', '境': 'ㄐㄧㄥˋ', '辨': 'ㄅㄧㄢˋ', '判': 'ㄆㄢˋ',
+      '讀': 'ㄉㄨˊ', '助': 'ㄓㄨˋ', '語': 'ㄩˇ', '言': 'ㄧㄢˊ', '句': 'ㄐㄩˋ',
+      '故': 'ㄍㄨˋ', '事': 'ㄕˋ', '桌': 'ㄓㄨㄛ', '椅': 'ㄧˇ', '燈': 'ㄉㄥ',
+      '暖': 'ㄋㄨㄢˇ', '寶': 'ㄅㄠˇ', '庫': 'ㄎㄨˋ', '索': 'ㄙㄨㄛˇ', '頁': 'ㄧㄝˋ',
+      '志': 'ㄓˋ', '熱': 'ㄖㄜˋ', '辛': 'ㄒㄧㄣ', '苦': 'ㄎㄨˇ', '柔': 'ㄖㄡˊ',
+      '軟': 'ㄖㄨㄢˇ', '陪': 'ㄆㄟˊ', '伴': 'ㄅㄢˋ', '真': 'ㄓㄣ', '誠': 'ㄔㄥˊ',
+      '遵': 'ㄗㄨㄣ', '守': 'ㄕㄡˇ', '整': 'ㄓㄥˇ', '齊': 'ㄑㄧˊ', '共': 'ㄍㄨㄥˋ',
+      '森': 'ㄙㄣ', '完': 'ㄨㄢˊ', '畢': 'ㄅㄧˋ', '仍': 'ㄖㄥˊ', '然': 'ㄖㄢˊ',
+      '進': 'ㄐㄧㄣˋ', '度': 'ㄉㄨˋ', '歡': 'ㄏㄨㄢ', '迎': 'ㄧㄥˊ', '探': 'ㄊㄢˋ',
+      '險': 'ㄒㄧㄢˇ', '冊': 'ㄘㄜˋ', '入': 'ㄖㄨˋ', '內': 'ㄋㄟˋ', '容': 'ㄖㄨㄥˊ',
+      '點': 'ㄉㄧㄢˇ', '看': 'ㄎㄢˋ', '填': 'ㄊㄧㄢˊ', '入': 'ㄖㄨˋ', '退': 'ㄊㄨㄟˋ',
+      '連': 'ㄌㄧㄢˊ', '成': 'ㄔㄥˊ', '紫': 'ㄗˇ', '兩': 'ㄌㄧㄤˇ', '位': 'ㄨㄟˋ',
+      '置': 'ㄓˋ', '寫': 'ㄒㄧㄝˇ', '自': 'ㄗˋ', '己': 'ㄐㄧˇ', '用': 'ㄩㄥˋ',
+      '鉛': 'ㄑㄧㄢ', '色': 'ㄙㄜˋ', '些': 'ㄒㄧㄝ', '另': 'ㄌㄧㄥˋ', '外': 'ㄨㄞˋ',
+      '裡': 'ㄌㄧˇ', '面': 'ㄇㄧㄢˋ', '旁': 'ㄆㄤˊ', '排': 'ㄆㄞˊ', '步': 'ㄅㄨˋ',
+      '驟': 'ㄗㄡˋ', '剛': 'ㄍㄤ', '才': 'ㄘㄞˊ', '答': 'ㄉㄚˊ', '案': 'ㄢˋ',
+      '線': 'ㄒㄧㄢˋ', '索': 'ㄙㄨㄛˇ', '層': 'ㄘㄥˊ', '第': 'ㄉㄧˋ', '二': 'ㄦˋ',
+      '想': 'ㄒㄧㄤˇ', '因': 'ㄧㄣ', '為': 'ㄨㄟˋ', '所': 'ㄙㄨㄛˇ', '以': 'ㄧˇ',
+      '如': 'ㄖㄨˊ', '果': 'ㄍㄨㄛˇ', '就': 'ㄐㄧㄡˋ', '還': 'ㄏㄞˊ', '有': 'ㄧㄡˇ',
+      '這': 'ㄓㄜˋ', '些': 'ㄒㄧㄝ', '那': 'ㄋㄚˋ', '裡': 'ㄌㄧˇ', '哪': 'ㄋㄚˇ',
+      '得': 'ㄉㄜ˙', '著': 'ㄓㄜ˙', '呢': 'ㄋㄜ˙', '吧': 'ㄅㄚ˙', '嗎': 'ㄇㄚ˙',
+      '喔': 'ㄛ', '啦': 'ㄌㄚ˙', '啊': 'ㄚ˙', '呀': 'ㄧㄚ˙'
+    };
+
+    function createCharNode(ch, zy) {
+      var wrap = document.createElement('span');
+      wrap.className = 'rb';
+      var cEl = document.createElement('span');
+      cEl.className = 'rb-c';
+      cEl.textContent = ch;
+      wrap.appendChild(cEl);
+
+      if (zy) {
+        var zEl = document.createElement('span');
+        zEl.className = 'rb-z';
+        zEl.setAttribute('aria-hidden', 'true');
+        var tone = '';
+        var base = zy;
+        if (zy.indexOf('˙') === 0) {
+          tone = '˙';
+          base = zy.slice(1);
+          zEl.classList.add('is-neutral');
+        } else {
+          var last = zy.slice(-1);
+          if (last === 'ˊ' || last === 'ˇ' || last === 'ˋ') {
+            tone = last;
+            base = zy.slice(0, -1);
+          }
+        }
+        var bEl = document.createElement('span');
+        bEl.className = 'rb-b';
+        bEl.textContent = base;
+        zEl.appendChild(bEl);
+        if (tone) {
+          var tEl = document.createElement('span');
+          tEl.className = 'rb-t';
+          tEl.textContent = tone;
+          zEl.appendChild(tEl);
+        }
+        wrap.appendChild(zEl);
+      }
+      return wrap;
+    }
+
+    function annotateTextNode(node) {
+      var text = node.nodeValue;
+      if (!text || !/[\u4e00-\u9fff]/.test(text)) return;
+      var frag = document.createDocumentFragment();
+      var i = 0;
+      var wordKeys = Object.keys(WORD_ZHUYIN).sort(function(a, b) { return b.length - a.length; });
+
+      while (i < text.length) {
+        var matchedWord = null;
+        for (var k = 0; k < wordKeys.length; k++) {
+          var wk = wordKeys[k];
+          if (text.indexOf(wk, i) === i) {
+            matchedWord = wk;
+            break;
+          }
+        }
+        if (matchedWord) {
+          var arr = WORD_ZHUYIN[matchedWord];
+          for (var m = 0; m < matchedWord.length; m++) {
+            var wch = matchedWord[m];
+            if (/[\u4e00-\u9fff]/.test(wch)) {
+              frag.appendChild(createCharNode(wch, arr[m] || CHAR_ZHUYIN[wch] || ''));
+            } else {
+              frag.appendChild(document.createTextNode(wch));
+            }
+          }
+          i += matchedWord.length;
+        } else {
+          var ch = text[i];
+          if (/[\u4e00-\u9fff]/.test(ch)) {
+            frag.appendChild(createCharNode(ch, CHAR_ZHUYIN[ch] || ''));
+          } else {
+            frag.appendChild(document.createTextNode(ch));
+          }
+          i += 1;
+        }
+      }
+      if (node.parentNode) {
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+
+    function applyZhuyin(root) {
+      if (!root) return;
+      var targets = root.classList && root.classList.contains('ztext')
+        ? [root]
+        : root.querySelectorAll('.ztext');
+      for (var t = 0; t < targets.length; t++) {
+        var el = targets[t];
+        if (el.dataset.zhuyinDone === 'true') continue;
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        var textNodes = [];
+        var curr;
+        while ((curr = walker.nextNode())) {
+          if (curr.parentNode && !curr.parentNode.closest('.rb')) {
+            textNodes.push(curr);
+          }
+        }
+        for (var n = 0; n < textNodes.length; n++) {
+          annotateTextNode(textNodes[n]);
+        }
+        el.dataset.zhuyinDone = 'true';
+      }
+    }
+
+    function setZText(el, str) {
+      if (!el) return;
+      el.removeAttribute('data-zhuyin-done');
+      el.classList.add('ztext');
+      el.textContent = str;
+      applyZhuyin(el);
+    }
+
+    /* ==================== APP STATE ==================== */
+    var appState = {
+      zhuyinOn: true,
+      slowRate: true,
+      activeStage: 1,
+      badges: [false, false, false, false, false],
+      hintsUsed: [0, 0, 0, 0, 0],
+      s1: { scene: null, reason: null },
+      s2: { who: null, activeLeft: null, pairs: {} },
+      s3: { room: null, slots: [null, null, null] },
+      s4: { v1: null, r1: null, v2: null, r2: null, v3: null, r3: null },
+      s5: { book: null, scanned: false, say: null, ev: null }
+    };
+
+    var HINTS_DATA = {
+      1: [
+        `第一層提示：想一想，小朋友到圖書館主要是為了做什麼呢？`,
+        `第二層提示：請找「有整齊書架和看書座位」的圖卡 B，理由選「大家安靜在裡面閱讀」喔！`
+      ],
+      2: [
+        `第一層提示：圖書館裡除了老師，還有溫柔又熱心的長輩與家長志工，大家都叫她們什麼呢？`,
+        `第二層提示：幫手是「圖書館阿姨／志工媽媽」。① 借還書配「丙」、② 整理修補配「甲」、③ 找書說故事配「乙」。`
+      ],
+      3: [
+        `第一層提示：先找二樓最右邊「好多書架」的房間！進門順序想一想：門口先做什麼、走進去怎麼做、看到阿姨做什麼？`,
+        `第二層提示：地圖請點「二樓圖書館」；步驟順序是：第1步「放慢腳步」、第2步「輕聲細語」、第3步「微笑打招呼」。`
+      ],
+      4: [
+        `第一層提示：在圖書館要保持安靜、保護書本不弄濕弄髒，還要對幫忙的人有禮貌喔！`,
+        `第二層提示：情境1「不可以(✕)」＋理由A；情境2「可以(O)」＋理由B；情境3「不可以(✕)」＋理由A。`
+      ],
+      5: [
+        `第一層提示：借書要完成四件事：挑書、感應借書證、有禮貌道謝、確認已經刷條碼並會愛惜還書！`,
+        `第二層提示：先點任一本繪本，再按「感應示範借書證」，步驟 3 和步驟 4 都選第 ① 個選項！`
+      ]
+    };
+
+    var STAGE_SPEAK = {
+      1: `第1關，神秘基地大發現。學習目標：分辨學校裡的圖書館和其他教室哪裡不一樣。任務一，請點選哪一張圖卡才是圖書館。任務二，選出你怎麼知道那是圖書館的線索。`,
+      2: `第2關，守護精靈的工作謎題。學習目標：認識圖書館阿姨和志工媽媽，並配對她們的服務工作。任務一，選出誰會在圖書館為大家服務。任務二，把左邊的小幫手角色，和右邊的工作內容配對起來。`,
+      3: `第3關，校園地圖大連線。學習目標：看懂校園地圖找出圖書館位置，並排出進圖書館的三個禮儀步驟。任務一，從二樓一年級教室出發，點選圖書館在哪裡。任務二，把進圖書館的步驟排對順序。`,
+      4: `第4關，禮儀小法官。學習目標：判斷圖書館裡的行為可以或不可以，並說明理由。請判讀三個情境，每個情境都要選可以或不可以，還要選出原因。`,
+      5: `第5關，帶一本書回家！學習目標：模擬完成借書流程並說出證據。步驟一，選一本繪本。步驟二，感應示範借書證。步驟三，對圖書館阿姨說有禮貌的話。步驟四，選出成功借書和愛護書本的證據。`
+    };
+
+    /* ==================== SPEECH SYNTHESIS ==================== */
+    function updateSpeechStatus(msg) {
+      var el = document.getElementById('speech-status-text');
+      if (el) setZText(el, msg);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        updateSpeechStatus(`此裝置不支援語音朗讀，請直接看注音閱讀`);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = appState.slowRate ? 0.8 : 1.0;
+      utter.pitch = 1.05;
+      var voices = window.speechSynthesis.getVoices();
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.indexOf('zh') === 0) {
+          utter.voice = voices[i];
+          if (voices[i].lang === 'zh-TW') break;
+        }
+      }
+      utter.onstart = function() {
+        updateSpeechStatus(`正在朗讀中…`);
+      };
+      utter.onend = function() {
+        updateSpeechStatus(`語音朗讀完成`);
+      };
+      utter.onerror = function() {
+        updateSpeechStatus(`語音朗讀已就緒`);
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getCleanSpeakText(el) {
+      if (!el) return '';
+      if (el.dataset && el.dataset.speak) return el.dataset.speak;
+      var clone = el.cloneNode(true);
+      var zNodes = clone.querySelectorAll('.rb-z');
+      for (var i = 0; i < zNodes.length; i++) {
+        if (zNodes[i].parentNode) zNodes[i].parentNode.removeChild(zNodes[i]);
+      }
+      return clone.textContent || '';
+    }
+
+    function speakById(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = getCleanSpeakText(el);
+      if (text) speakText(text);
+    }
+
+    function speakStage(num) {
+      var msg = STAGE_SPEAK[num] || '';
+      if (msg) speakText(msg);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateSpeechStatus(`已停止朗讀`);
+    }
+
+    function toggleZhuyin() {
+      appState.zhuyinOn = !appState.zhuyinOn;
+      document.body.classList.toggle('hide-zhuyin', !appState.zhuyinOn);
+      var btn = document.getElementById('btn-toggle-zhuyin');
+      if (btn) btn.setAttribute('aria-pressed', appState.zhuyinOn ? 'true' : 'false');
+      var lbl = document.getElementById('zhuyin-btn-label');
+      setZText(lbl, appState.zhuyinOn ? `右側直式注音：開啟中` : `右側直式注音：已關閉`);
+      saveState();
+    }
+
+    function toggleSpeechRate() {
+      appState.slowRate = !appState.slowRate;
+      var btn = document.getElementById('btn-toggle-rate');
+      if (btn) btn.setAttribute('aria-pressed', appState.slowRate ? 'true' : 'false');
+      var lbl = document.getElementById('rate-btn-label');
+      setZText(lbl, appState.slowRate ? `語音速度：低年級慢速` : `語音速度：標準速度`);
+      saveState();
+    }
+
+    function jumpToStage(num) {
+      appState.activeStage = num;
+      var target = document.getElementById('stage-' + num);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      renderNavBadges();
+      saveState();
+    }
+
+    function toggleDemo(num) {
+      var box = document.getElementById('demo-' + num);
+      if (!box) return;
+      box.classList.toggle('is-open');
+    }
+
+    /* ==================== HINTS & FEEDBACK ==================== */
+    function showHint(num) {
+      var current = appState.hintsUsed[num - 1] || 0;
+      var next = current < 2 ? current + 1 : 2;
+      appState.hintsUsed[num - 1] = next;
+      var box = document.getElementById('hint-box-' + num);
+      if (!box) return;
+      box.innerHTML = '';
+      for (var i = 0; i < next; i++) {
+        var p = document.createElement('p');
+        p.style.margin = '0';
+        setZText(p, HINTS_DATA[num][i]);
+        box.appendChild(p);
+      }
+      var speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'btn btn-speak';
+      speakBtn.style.justifySelf = 'start';
+      setZText(speakBtn, `聽一聽提示`);
+      speakBtn.onclick = function() {
+        speakText(HINTS_DATA[num][next - 1]);
+      };
+      box.appendChild(speakBtn);
+      box.classList.add('is-visible');
+      saveState();
+    }
+
+    function showFeedback(num, passed, message) {
+      var box = document.getElementById('feedback-' + num);
+      if (!box) return;
+      box.className = 'feedback-box is-visible ' + (passed ? 'is-pass' : 'is-retry');
+      box.innerHTML = '';
+      var msgEl = document.createElement('strong');
+      setZText(msgEl, (passed ? '✓ 答對了！' : '✕ 再想一下喔！') + message);
+      box.appendChild(msgEl);
+
+      var spBtn = document.createElement('button');
+      spBtn.type = 'button';
+      spBtn.className = 'btn btn-speak';
+      setZText(spBtn, `朗讀回饋`);
+      spBtn.onclick = function() { speakText(message); };
+      box.appendChild(spBtn);
+
+      if (passed) {
+        appState.badges[num - 1] = true;
+        var unlock = document.getElementById('unlock-' + num);
+        if (unlock) unlock.classList.add('is-visible');
+        renderNavBadges();
+        renderCertificate();
+      }
+      saveState();
+    }
+
+    /* ==================== STAGE 1 LOGIC ==================== */
+    function selectS1Scene(val) {
+      appState.s1.scene = val;
+      renderStage1UI();
+      saveState();
+    }
+    function selectS1Reason(val) {
+      appState.s1.reason = val;
+      renderStage1UI();
+      saveState();
+    }
+    function renderStage1UI() {
+      var scenes = ['a', 'b', 'c', 'd'];
+      for (var i = 0; i < scenes.length; i++) {
+        var card = document.getElementById('s1-scene-' + scenes[i]);
+        if (card) card.classList.toggle('is-selected', appState.s1.scene === scenes[i]);
+      }
+      for (var r = 1; r <= 3; r++) {
+        var pill = document.getElementById('s1-reason-' + r);
+        if (pill) pill.classList.toggle('is-selected', appState.s1.reason === r);
+      }
+    }
+    function checkStage1() {
+      if (!appState.s1.scene || !appState.s1.reason) {
+        showFeedback(1, false, `請先選好圖書館的圖卡，再選出一個正確的線索喔！`);
+        return;
+      }
+      if (appState.s1.scene === 'b' && appState.s1.reason === 1) {
+        showFeedback(1, true, `圖卡 B 有整齊書架和看書座位，而且大家在裡面安靜閱讀，這就是學校的圖書館！`);
+      } else if (appState.s1.scene !== 'b') {
+        showFeedback(1, false, `這張圖卡不是圖書館喔！找找看有「書架和書本」的那一張。`);
+      } else {
+        showFeedback(1, false, `圖卡選對了，但原因還差一點點！圖書館裡面是做什麼的呢？`);
+      }
+    }
+
+    /* ==================== STAGE 2 LOGIC ==================== */
+    function selectS2Who(val) {
+      appState.s2.who = val;
+      renderStage2UI();
+      saveState();
+    }
+    function selectS2Left(leftId) {
+      appState.s2.activeLeft = (appState.s2.activeLeft === leftId) ? null : leftId;
+      renderStage2UI();
+    }
+    function selectS2Right(rightId) {
+      var activeL = appState.s2.activeLeft;
+      if (!activeL) {
+        showFeedback(2, false, `請先點一下左邊的「小幫手角色」，再點右邊的工作內容喔！`);
+        return;
+      }
+      var keys = Object.keys(appState.s2.pairs);
+      for (var i = 0; i < keys.length; i++) {
+        if (appState.s2.pairs[keys[i]] === rightId) {
+          delete appState.s2.pairs[keys[i]];
+        }
+      }
+      appState.s2.pairs[activeL] = rightId;
+      appState.s2.activeLeft = null;
+      renderStage2UI();
+      saveState();
+    }
+    function renderStage2UI() {
+      for (var w = 1; w <= 3; w++) {
+        var wp = document.getElementById('s2-who-' + w);
+        if (wp) wp.classList.toggle('is-selected', appState.s2.who === w);
+      }
+      var lefts = ['1', '2', '3'];
+      for (var i = 0; i < lefts.length; i++) {
+        var lid = lefts[i];
+        var lbtn = document.getElementById('s2-left-' + lid);
+        var ltag = document.getElementById('s2-ltag-' + lid);
+        var pairedR = appState.s2.pairs[lid];
+        if (lbtn) {
+          lbtn.classList.toggle('is-active', appState.s2.activeLeft === lid);
+          lbtn.classList.toggle('is-paired', !!pairedR);
+        }
+        if (ltag) {
+          var mapName = pairedR === 'a' ? '已配對丙' : pairedR === 'b' ? '已配對甲' : pairedR === 'c' ? '已配對乙' : '未配對';
+          setZText(ltag, mapName);
+        }
+      }
+      var rights = ['a', 'b', 'c'];
+      for (var j = 0; j < rights.length; j++) {
+        var rid = rights[j];
+        var rbtn = document.getElementById('s2-right-' + rid);
+        var rtag = document.getElementById('s2-rtag-' + rid);
+        var matchedL = null;
+        for (var k = 0; k < lefts.length; k++) {
+          if (appState.s2.pairs[lefts[k]] === rid) matchedL = lefts[k];
+        }
+        if (rbtn) rbtn.classList.toggle('is-paired', !!matchedL);
+        if (rtag) setZText(rtag, matchedL ? ('配對 ①②③ 中的 ' + matchedL) : '空位');
+      }
+    }
+    function checkStage2() {
+      var p = appState.s2.pairs;
+      if (!appState.s2.who || !p['1'] || !p['2'] || !p['3']) {
+        showFeedback(2, false, `請先選出服務人員稱呼，並把三組工作都配對完成喔！`);
+        return;
+      }
+      if (appState.s2.who === 1 && p['1'] === 'a' && p['2'] === 'b' && p['3'] === 'c') {
+        showFeedback(2, true, `答對了！圖書館阿姨與志工媽媽幫忙借還書、整理修補書本，也陪我們找書聽故事，要記得感恩她們喔！`);
+      } else {
+        showFeedback(2, false, `還有一點點不對喔！再看一看每個小幫手的角色名稱和工作內容，或按提示幫忙。`);
+      }
+    }
+
+    /* ==================== STAGE 3 LOGIC ==================== */
+    function handleMapKey(e, roomId) {
+      if (e && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        selectMapRoom(roomId);
+      }
+    }
+
+    function selectMapRoom(roomId) {
+      appState.s3.room = roomId;
+      renderStage3UI();
+      var statusEl = document.getElementById('s3-map-status');
+      if (roomId === 'lib') {
+        setZText(statusEl, `太棒了！你在二樓右邊找到圖書館了！路線已畫出來囉！`);
+      } else if (roomId === 'g1') {
+        setZText(statusEl, `這裡是我們出發的「一年級教室」，請往右邊找圖書館！`);
+      } else {
+        setZText(statusEl, `這裡不是圖書館喔，再找找二樓有好多書架的房間！`);
+      }
+      saveState();
+    }
+
+    function pickS3Card(cardId) {
+      for (var i = 0; i < 3; i++) {
+        if (appState.s3.slots[i] === cardId) return;
+      }
+      for (var j = 0; j < 3; j++) {
+        if (!appState.s3.slots[j]) {
+          appState.s3.slots[j] = cardId;
+          break;
+        }
+      }
+      renderStage3UI();
+      saveState();
+    }
+
+    function clearS3Slot(idx) {
+      appState.s3.slots[idx] = null;
+      renderStage3UI();
+      saveState();
+    }
+
+    function renderStage3UI() {
+      var rooms = ['g1', 'music', 'lib', 'health', 'gate', 'office'];
+      for (var i = 0; i < rooms.length; i++) {
+        var rEl = document.getElementById('map-room-' + rooms[i]);
+        if (!rEl) continue;
+        rEl.classList.remove('is-chosen', 'is-wrong-room');
+        if (appState.s3.room === rooms[i]) {
+          rEl.classList.add(rooms[i] === 'lib' ? 'is-chosen' : 'is-wrong-room');
+        }
+      }
+      var line = document.getElementById('s3-route-path');
+      if (line) line.classList.toggle('is-visible', appState.s3.room === 'lib');
+
+      var labels = {
+        slow: `在門口放慢腳步不奔跑`,
+        quiet: `輕聲細語安靜走進圖書館`,
+        greet: `看見圖書館阿姨微笑打招呼`
+      };
+      for (var s = 0; s < 3; s++) {
+        var slotEl = document.getElementById('s3-slot-' + s);
+        var txtEl = document.getElementById('s3-slot-text-' + s);
+        var cid = appState.s3.slots[s];
+        if (slotEl) slotEl.classList.toggle('is-filled', !!cid);
+        if (txtEl) setZText(txtEl, cid ? labels[cid] : `（點下方卡片填入）`);
+      }
+      var cardKeys = ['greet', 'slow', 'quiet'];
+      for (var c = 0; c < cardKeys.length; c++) {
+        var cBtn = document.getElementById('s3-card-' + cardKeys[c]);
+        if (cBtn) cBtn.classList.toggle('is-selected', appState.s3.slots.indexOf(cardKeys[c]) !== -1);
+      }
+    }
+
+    function checkStage3() {
+      var sl = appState.s3.slots;
+      if (appState.s3.room !== 'lib' || !sl[0] || !sl[1] || !sl[2]) {
+        showFeedback(3, false, `請先在地圖上找到「圖書館」，並且把 3 個進館步驟都填滿喔！`);
+        return;
+      }
+      if (sl[0] === 'slow' && sl[1] === 'quiet' && sl[2] === 'greet') {
+        showFeedback(3, true, `路線和禮儀順序都完全正確！你是圖書館的小小帶路人！`);
+      } else {
+        showFeedback(3, false, `步驟順序再想一想喔：到門口先放慢腳步 → 輕聲走進去 → 看見阿姨打招呼！點上面格子可以退回重排。`);
+      }
+    }
+
+    /* ==================== STAGE 4 LOGIC ==================== */
+    function setS4Verdict(c, v) {
+      appState.s4['v' + c] = v;
+      renderStage4UI();
+      saveState();
+    }
+    function setS4Reason(c, r) {
+      appState.s4['r' + c] = r;
+      renderStage4UI();
+      saveState();
+    }
+    function renderStage4UI() {
+      for (var c = 1; c <= 3; c++) {
+        var okBtn = document.getElementById('s4-c' + c + '-ok');
+        var noBtn = document.getElementById('s4-c' + c + '-no');
+        if (okBtn) okBtn.classList.toggle('is-selected-ok', appState.s4['v' + c] === 'ok');
+        if (noBtn) noBtn.classList.toggle('is-selected-no', appState.s4['v' + c] === 'no');
+        for (var r = 1; r <= 2; r++) {
+          var rBtn = document.getElementById('s4-c' + c + '-r' + r);
+          if (rBtn) rBtn.classList.toggle('is-selected', appState.s4['r' + c] === r);
+        }
+      }
+    }
+    function checkStage4() {
+      var s = appState.s4;
+      if (!s.v1 || !s.r1 || !s.v2 || !s.r2 || !s.v3 || !s.r3) {
+        showFeedback(4, false, `三個情境都要選出「可以／不可以」和「理由」喔！`);
+        return;
+      }
+      var pass1 = (s.v1 === 'no' && s.r1 === 1);
+      var pass2 = (s.v2 === 'ok' && s.r2 === 2);
+      var pass3 = (s.v3 === 'no' && s.r3 === 1);
+      if (pass1 && pass2 && pass3) {
+        showFeedback(4, true, `禮儀小法官判案全對！你懂得保持安靜、愛護書本，還會感謝圖書館阿姨與志工媽媽！`);
+      } else {
+        showFeedback(4, false, `有幾題判斷或理由還不太對喔！請檢查這三個情境：跑跳不行、道謝很棒、邊喝飲料邊看書不行。`);
+      }
+    }
+
+    /* ==================== STAGE 5 LOGIC ==================== */
+    function selectS5Book(b) {
+      appState.s5.book = b;
+      renderStage5UI();
+      saveState();
+    }
+    function scanDemoCard() {
+      if (!appState.s5.book) {
+        showFeedback(5, false, `請先在步驟 1 選一本你喜歡的繪本，再來刷條碼借書喔！`);
+        return;
+      }
+      appState.s5.scanned = true;
+      renderStage5UI();
+      saveState();
+    }
+    function selectS5Say(val) {
+      appState.s5.say = val;
+      renderStage5UI();
+      saveState();
+    }
+    function selectS5Ev(val) {
+      appState.s5.ev = val;
+      renderStage5UI();
+      saveState();
+    }
+    function renderStage5UI() {
+      for (var b = 1; b <= 3; b++) {
+        var bCard = document.getElementById('s5-book-' + b);
+        if (bCard) bCard.classList.toggle('is-selected', appState.s5.book === b);
+      }
+      var scanEl = document.getElementById('s5-scan-status');
+      if (scanEl) {
+        scanEl.classList.toggle('is-scanned', !!appState.s5.scanned);
+        setZText(scanEl, appState.s5.scanned ? `✓ 嗶！示範條碼刷卡成功` : `還沒刷條碼`);
+      }
+      for (var i = 1; i <= 3; i++) {
+        var sayEl = document.getElementById('s5-say-' + i);
+        if (sayEl) sayEl.classList.toggle('is-selected', appState.s5.say === i);
+        var evEl = document.getElementById('s5-ev-' + i);
+        if (evEl) evEl.classList.toggle('is-selected', appState.s5.ev === i);
+      }
+    }
+    function checkStage5() {
+      var s = appState.s5;
+      if (!s.book || !s.scanned || !s.say || !s.ev) {
+        showFeedback(5, false, `請把步驟 1 選書、步驟 2 刷條碼、步驟 3 說話、步驟 4 證據說明都完成喔！`);
+        return;
+      }
+      if (s.say === 1 && s.ev === 1) {
+        showFeedback(5, true, `太厲害了！你成功用有禮貌的方式借到書，還知道要按時歸還與愛惜書本！快去領取通關證書吧！`);
+      } else {
+        showFeedback(5, false, `再檢查一下步驟 3 的禮貌對話和步驟 4 的借書愛書證據喔！`);
+      }
+    }
+
+    /* ==================== RESET & PROGRESS ==================== */
+    function resetStage(num) {
+      appState.badges[num - 1] = false;
+      appState.hintsUsed[num - 1] = 0;
+      if (num === 1) { appState.s1 = { scene: null, reason: null }; renderStage1UI(); }
+      if (num === 2) { appState.s2 = { who: null, activeLeft: null, pairs: {} }; renderStage2UI(); }
+      if (num === 3) {
+        appState.s3 = { room: null, slots: [null, null, null] };
+        renderStage3UI();
+        var ms = document.getElementById('s3-map-status');
+        setZText(ms, `請從「2樓一年級教室」出發，點點看地圖上的房間，找出「圖書館」吧！`);
+      }
+      if (num === 4) { appState.s4 = { v1: null, r1: null, v2: null, r2: null, v3: null, r3: null }; renderStage4UI(); }
+      if (num === 5) { appState.s5 = { book: null, scanned: false, say: null, ev: null }; renderStage5UI(); }
+
+      var hb = document.getElementById('hint-box-' + num);
+      if (hb) { hb.classList.remove('is-visible'); hb.innerHTML = ''; }
+      var fb = document.getElementById('feedback-' + num);
+      if (fb) { fb.className = 'feedback-box'; fb.innerHTML = ''; }
+      var ub = document.getElementById('unlock-' + num);
+      if (ub) ub.classList.remove('is-visible');
+      renderNavBadges();
+      renderCertificate();
+      saveState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        setZText(btn, `再點一次就會全部重新開始喔`);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        setZText(btn, `全部重新探險`);
+      }
+      for (var i = 1; i <= 5; i++) {
+        resetStage(i);
+      }
+      jumpToStage(1);
+    }
+
+    function renderNavBadges() {
+      var earnedCount = 0;
+      for (var i = 1; i <= 5; i++) {
+        var earned = !!appState.badges[i - 1];
+        if (earned) earnedCount++;
+        var btn = document.getElementById('nav-badge-' + i);
+        var st = document.getElementById('nav-status-' + i);
+        if (btn) {
+          btn.classList.toggle('is-earned', earned);
+          btn.classList.toggle('is-active', appState.activeStage === i && !earned);
+        }
+        if (st) setZText(st, earned ? `已獲得 ✓` : `待挑戰`);
+        var ub = document.getElementById('unlock-' + i);
+        if (ub) ub.classList.toggle('is-visible', earned);
+      }
+      var countText = document.getElementById('badge-count-text');
+      if (countText) setZText(countText, `已收集 ` + earnedCount + ` / 5 枚徽章`);
+      var pb = document.getElementById('quest-progressbar');
+      if (pb) pb.setAttribute('aria-valuenow', String(earnedCount));
+      var pf = document.getElementById('quest-progress-fill');
+      if (pf) pf.style.width = (earnedCount * 20) + '%';
+    }
+
+    function renderCertificate() {
+      var earnedCount = 0;
+      for (var i = 1; i <= 5; i++) {
+        var earned = !!appState.badges[i - 1];
+        if (earned) earnedCount++;
+        var chip = document.getElementById('cert-chip-' + i);
+        if (chip) chip.classList.toggle('is-locked', !earned);
+      }
+      var remain = 5 - earnedCount;
+      var line = document.getElementById('cert-status-line');
+      var printBtn = document.getElementById('btn-print-cert');
+      if (remain === 0) {
+        if (line) setZText(line, `五枚徽章全部集滿！你已正式成為榮譽「圖書館探險家」！`);
+        if (printBtn) printBtn.disabled = false;
+      } else {
+        if (line) setZText(line, `目前進度：還差 ` + remain + ` 枚徽章就可以正式解鎖這張證書喔！`);
+        if (printBtn) printBtn.disabled = true;
+      }
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    /* ==================== STATE PERSISTENCE ==================== */
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+    }
+
+    function restoreAllUI() {
+      document.body.classList.toggle('hide-zhuyin', !appState.zhuyinOn);
+      var zBtn = document.getElementById('btn-toggle-zhuyin');
+      if (zBtn) zBtn.setAttribute('aria-pressed', appState.zhuyinOn ? 'true' : 'false');
+      setZText(document.getElementById('zhuyin-btn-label'), appState.zhuyinOn ? `右側直式注音：開啟中` : `右側直式注音：已關閉`);
+
+      var rBtn = document.getElementById('btn-toggle-rate');
+      if (rBtn) rBtn.setAttribute('aria-pressed', appState.slowRate ? 'true' : 'false');
+      setZText(document.getElementById('rate-btn-label'), appState.slowRate ? `語音速度：低年級慢速` : `語音速度：標準速度`);
+
+      renderStage1UI();
+      renderStage2UI();
+      renderStage3UI();
+      renderStage4UI();
+      renderStage5UI();
+      renderNavBadges();
+      renderCertificate();
+    }
+
+    async function initApp() {
+      applyZhuyin(document.body);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.zhuyinOn === 'boolean') appState.zhuyinOn = saved.zhuyinOn;
+            if (typeof saved.slowRate === 'boolean') appState.slowRate = saved.slowRate;
+            if (typeof saved.activeStage === 'number') appState.activeStage = saved.activeStage;
+            if (Array.isArray(saved.badges) && saved.badges.length === 5) appState.badges = saved.badges;
+            if (saved.s1) appState.s1 = saved.s1;
+            if (saved.s2) appState.s2 = saved.s2;
+            if (saved.s3) appState.s3 = saved.s3;
+            if (saved.s4) appState.s4 = saved.s4;
+            if (saved.s5) appState.s5 = saved.s5;
+          }
+        } catch (e) {}
+      }
+      restoreAllUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
